@@ -17,6 +17,9 @@ This is your comprehensive guide to learning Python—from complete beginner to 
 - **[ML Workflow ⭐](ml-workflow-guide.md)** - End-to-end machine learning, model deployment
 - **[Interview Prep ⭐](interview-prep-supplement.md)** - 50 problems, system design, behavioral
 - **[Quick Reference ⭐](quick-reference-cards.md)** - One-page cheatsheets
+- **[Object-Oriented Programming ⭐](python_oop.md)** - Classes, inheritance, dunder methods, dataclasses, SOLID
+- **[Design Patterns ⭐](python_design_patterns.md)** - 20 common patterns, written the Pythonic way
+- **[Patterns in the Standard Library ⭐](python_stdlib_patterns.md)** - functools, contextlib, itertools, abc, dataclasses, with from-scratch versions
 
 ## 📖 Main Resources
 
@@ -129,6 +132,9 @@ handbook/
 │
 ├── 📘 Core Resources
 ├── 10_python_features_you_should_be_using.md
+├── python_oop.md (Object-oriented programming in Python 3)
+├── python_design_patterns.md (20 common design patterns)
+├── python_stdlib_patterns.md (Patterns built into the standard library)
 ├── python_threading_locks_guide.md
 ├── excel_primer.md
 │

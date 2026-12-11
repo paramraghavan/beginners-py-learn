@@ -135,3 +135,10 @@ dir(time)
 help(time.sleep)
 ```
 
+# Further Reading
+
+Once you're comfortable with the basics above, these handbook guides go deeper:
+
+- [Object-Oriented Programming in Python 3](../handbook/python_oop.md): classes, inheritance, dunder methods, dataclasses, and interview questions
+- [Python Design Patterns](../handbook/python_design_patterns.md): the 20 patterns you'll meet most often, written the Pythonic way
+- [Design Patterns Built Into the Standard Library](../handbook/python_stdlib_patterns.md): how `functools`, `contextlib`, `itertools`, `abc` and `dataclasses` implement patterns, with from-scratch versions

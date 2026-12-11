@@ -4,14 +4,15 @@ Python lessons, exercises, and practical examples—from basic syntax to web dev
 
 ## Start Here
 
-| Your goal | Start with |
-| --- | --- |
-| Learn Python step by step | [Python Study Guide](handbook/python-study-guide.md) |
-| Browse the curriculum | [Handbook Index](handbook/PYTHON_HANDBOOK.md) |
-| Practice with code | [Numbered lessons](src/) and [exercises](src/exercises/) |
-| Look up syntax quickly | [Quick Reference Cards](handbook/quick-reference-cards.md) |
-| Prepare for interviews | [Interview Preparation](handbook/interview-prep-supplement.md) |
-| Build something | [Capstone Projects](handbook/projects/README.md) |
+| Your goal | Start with                                                                                                                 |
+| --- |----------------------------------------------------------------------------------------------------------------------------|
+| Learn Python step by step | [Python Study Guide](handbook/python-study-guide.md)                                                                       |
+| Browse the curriculum | [Handbook Index](handbook/PYTHON_HANDBOOK.md)                                                                              |
+| Practice with code | [Numbered lessons](src/) and [exercises](src/exercises/)                                                                   |
+| Look up syntax quickly | [Quick Reference Cards](handbook/quick-reference-cards.md)                                                                 |
+| Prepare for interviews | [Interview Preparation](handbook/interview-prep-supplement.md)                                                             |
+| Build something | [Capstone Projects](handbook/projects/README.md)                                                                           |
+ |Help| [self-help.md](quick101/self-help.md), [check-my-python-setup.md](quick101/setup-and-debugging/check-my-python-setup.md), [env.md](quick101/env.md) |
 
 New to programming? Follow the study guide, try the examples, and then work through the exercises. The numbered scripts in `src/` provide additional practice; some include error demonstrations, so read the comments and run them in small sections.
 
@@ -54,20 +55,21 @@ For more setup help, see [Jupyter setup](python_environment_setup.md), [Conda en
 
 ## Explore by Topic
 
-| Topic | Guides and examples |
-| --- | --- |
-| Python fundamentals | [Study Guide](handbook/python-study-guide.md), [beginner cheatsheet](cheatsheet/python-beginner-cheatsheet.md) |
-| Classes and Python features | [Object-oriented basics](quick101/ooo-basics.md), [ten useful features](handbook/10_python_features_you_should_be_using.md), [advanced examples](src/advance_stuff/) |
-| Data structures and algorithms | [DSA notes](dsa/data-structures-algorithms.md), [implementation examples](src/advance_stuff/data_structure/) |
-| Concurrency | [Threading and Locks](handbook/python_threading_locks_guide.md) |
-| Web development | [Web Development Guide](handbook/web-development-guide.md), [Flask examples](src/pyflask/README.md) |
-| Databases | [Database Operations](handbook/database-operations-guide.md), [local database setup](src/database/README.md) |
-| Data analysis and ML | [pandas tutorial](handbook/pandas_dataframe/pandas_dataframe_tutorial.md), [ML Workflow](handbook/ml-workflow-guide.md), [image processing](src/image_processing/README.md) |
-| Testing and code quality | [Code Review and Linting](quick101/code_review/linter-misc.md), [testing guide](quick101/code_review/functional_testing_guide.md) |
-| Security | [Security Best Practices](handbook/security-best-practices.md), [dependency checks](quick101/vulnerability-check.md) |
-| Cloud and DevOps | [Cloud and DevOps Guide](handbook/cloud-devops-guide.md) |
-| Git and developer tools | [GitHub 101](quick101/how-to-git/github-101.md), [PyCharm to VS Code](pycharm_to_vscode_guide.md), [Pipenv notes](quick101/pipenv.md) |
-| Coding with AI | [AI coding notes](quick101/coding_with_ai.md) |
+| Topic                          | Guides and examples                                                                                                                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Python fundamentals            | [Study Guide](handbook/python-study-guide.md), [beginner cheatsheet](cheatsheet/python-beginner-cheatsheet.md), [self-help: `help()`, `dir()`, operators and modules](quick101/self-help.md)                    |
+| Classes and Python features    | [Object-oriented basics](quick101/ooo-basics.md), [OOP in Python 3](handbook/python_oop.md), [ten useful features](handbook/10_python_features_you_should_be_using.md), [advanced examples](src/advance_stuff/) |
+| Design patterns                | [Python Design Patterns](handbook/python_design_patterns.md), [Patterns in the Standard Library](handbook/python_stdlib_patterns.md)                                                                            |
+| Data structures and algorithms | [DSA notes](dsa/data-structures-algorithms.md), [implementation examples](src/advance_stuff/data_structure/)                                                                                                    |
+| Concurrency                    | [Threading and Locks](handbook/python_threading_locks_guide.md)                                                                                                                                                 |
+| Web development                | [Web Development Guide](handbook/web-development-guide.md), [Flask examples](src/pyflask/README.md)                                                                                                             |
+| Databases                      | [Database Operations](handbook/database-operations-guide.md), [local database setup](src/database/README.md)                                                                                                    |
+| Data analysis and ML           | [pandas tutorial](handbook/pandas_dataframe/pandas_dataframe_tutorial.md), [ML Workflow](handbook/ml-workflow-guide.md), [image processing](src/image_processing/README.md)                                     |
+| Testing and code quality       | [Code Review and Linting](quick101/code_review/linter-misc.md), [testing guide](quick101/code_review/functional_testing_guide.md)                                                                               |
+| Security                       | [Security Best Practices](handbook/security-best-practices.md), [dependency checks](quick101/vulnerability-check.md)                                                                                            |
+| Cloud and DevOps               | [Cloud and DevOps Guide](handbook/cloud-devops-guide.md)                                                                                                                                                        |
+| Git and developer tools        | [GitHub 101](quick101/how-to-git/github-101.md), [PyCharm to VS Code](pycharm_to_vscode_guide.md), [Pipenv notes](quick101/pipenv.md)                                                                           |
+| Coding with AI                 | [AI coding notes](quick101/coding_with_ai.md)                                                                                                                                                                   |
 
 ### Learning Paths
 
@@ -80,13 +82,14 @@ Once you know the basics, choose a role-focused curriculum:
 
 ## Repository Map
 
-| Folder | Contents |
-| --- | --- |
-| [`handbook/`](handbook/README.md) | Study guide, topic guides, learning paths, and capstone projects |
-| [`src/`](src/) | Numbered lessons, exercises, and application examples |
-| [`quick101/`](quick101/) | Short explanations, tooling notes, and development workflows |
-| [`cheatsheet/`](cheatsheet/) | Python and role-specific reference sheets |
-| [`dsa/`](dsa/) | Data structures and algorithms material |
-| [`security_scanner/`](security_scanner/README.md) | Security scanner example and documentation |
+
+| Folder                                            | Contents                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------- |
+| [`handbook/`](handbook/README.md)                 | Study guide, topic guides, learning paths, and capstone projects |
+| [`src/`](src/)                                    | Numbered lessons, exercises, and application examples            |
+| [`quick101/`](quick101/)                          | Short explanations, tooling notes, and development workflows     |
+| [`cheatsheet/`](cheatsheet/)                      | Python and role-specific reference sheets                        |
+| [`dsa/`](dsa/)                                    | Data structures and algorithms material                          |
+| [`security_scanner/`](security_scanner/README.md) | Security scanner example and documentation                       |
 
 > Licensed under the [MIT License](LICENSE).
