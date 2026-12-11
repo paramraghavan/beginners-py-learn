@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quick101-orders-provider"
+version = "0.1.0"
+description = "In-memory order reader provider for the Quick101 example"
+requires-python = ">=3.11"
+dependencies = ["quick101-orders-api>=0.1,<0.2"]
+
+[project.entry-points."quick101.order_readers"]
+memory = "quick101_orders_provider._memory:create_reader"
+
+[tool.setuptools.packages.find]
+where = ["src"]

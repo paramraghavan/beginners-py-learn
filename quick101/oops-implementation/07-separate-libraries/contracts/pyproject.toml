@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quick101-orders-api"
+version = "0.1.0"
+description = "Order reader contract and provider discovery for the Quick101 example"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+quick101_orders_api = ["py.typed"]
