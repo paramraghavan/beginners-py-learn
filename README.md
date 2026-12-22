@@ -72,7 +72,7 @@ For more setup help, see [Jupyter setup](python_environment_setup.md), [Conda en
 | Security                       | [Security Best Practices](handbook/security-best-practices.md), [dependency checks](quick101/vulnerability-check.md)                                                                                            |
 | Cloud and DevOps               | [Cloud and DevOps Guide](handbook/cloud-devops-guide.md)                                                                                                                                                        |
 | Git and developer tools        | [GitHub 101](quick101/how-to-git/github-101.md), [PyCharm to VS Code](pycharm_to_vscode_guide.md), [Pipenv notes](quick101/pipenv.md)                                                                           |
-| Coding with AI                 | [AI coding notes](quick101/coding_with_ai.md)                                                                                                                                                                   |
+| Coding with AI                 | [AI coding for new code and maintenance](handbook/ai_coding.md), [learning to code with AI](quick101/coding_with_ai.md)                                                                                                                                                                   |
 
 ### Learning Paths
 

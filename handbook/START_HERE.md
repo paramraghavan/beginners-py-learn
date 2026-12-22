@@ -43,6 +43,8 @@ One handbook, three uses: **learn** Python, **look something up**, or **prepare 
 | | **E. Reference** | |
 | 23 | [Syntax on one page](python_syntax_card.md) | Remember the spelling |
 | 24 | [Where next](#where-next) | Web, data, cloud, machine learning |
+| | **F. Working with AI** | |
+| 25 | [AI coding](ai_coding.md) | New code, maintenance, cost and testing with an AI assistant |
 
 ---
 
@@ -86,6 +88,7 @@ Skip sections 16 to 22 for now. More practice: [exercises](../src/exercises/).
 | Threads, processes or asyncio | [Which one?](python_concurrency.md#1-which-one-should-i-use) |
 | To make a program faster | [The usual fixes](python_performance.md#3-the-usual-fixes) |
 | A design pattern | [Design patterns](python_design_patterns.md) |
+| To use an AI assistant well, or a prompt to copy | [AI coding](ai_coding.md) |
 | What is new in Python | [New in recent versions](python_syntax_card.md#11-new-in-recent-versions) |
 
 ---
