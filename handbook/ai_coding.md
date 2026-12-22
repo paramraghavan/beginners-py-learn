@@ -1,45 +1,32 @@
 # AI Coding: New Code and Maintenance
 
-How to get good code from an AI assistant, at a low cost, that your team can still maintain next year. It works with any AI tool.
+Get good code from an AI assistant, at a low cost, that your team can still maintain next year.
 
-| You want to | Go to |
-|---|---|
-| The rules on one page | [Golden rules](#1-golden-rules) |
-| Build something new | [New code](#3-new-code) |
-| Change or fix existing code | [Maintain code](#4-maintain-code) |
-| Spend less | [Cost](#5-keep-the-cost-low) |
-| A prompt to copy | [Prompts](#8-prompts-to-copy) |
+**The whole idea:**
 
-Still learning to program? Read [learning to code with AI](../quick101/coding_with_ai.md) first.
+1. **You** decide the design.
+2. The AI drafts example inputs and outputs. **You check them.**
+3. The AI writes the tests and the code, in small steps.
+4. **You** review it, and merge only what you can explain.
 
-## Contents
+**Go to:** [New code](#3-new-code) · [Maintain code](#4-maintain-code) · [Cost](#5-keep-the-cost-low) · [Testing](#6-test-and-review) · [Performance](#7-performance) · [Prompts to copy](#8-prompts-to-copy)
 
-1. [Golden rules](#1-golden-rules)
-2. [The method: design, examples, code](#2-the-method-design-examples-code)
-3. [New code](#3-new-code)
-4. [Maintain code](#4-maintain-code)
-5. [Keep the cost low](#5-keep-the-cost-low)
-6. [Test and review](#6-test-and-review)
-7. [Performance](#7-performance)
-8. [Prompts to copy](#8-prompts-to-copy)
-9. [Check before you finish](#9-check-before-you-finish)
-10. [Practice](#10-practice)
-11. [Explain it aloud](#11-explain-it-aloud)
+New to programming? Start with [learning to code with AI](../quick101/coding_with_ai.md).
 
 ---
 
 ## 1. Golden rules
 
-1. **Design first, code second.** A mistake in the design is one sentence to fix. In finished code, it's a rewrite.
-2. **Agree on examples before code.** Write down inputs and the exact outputs you expect.
-3. **A person checks the expected outputs.** If the AI writes the code *and* decides what is correct, nobody has checked anything. [Why, with an example](#why-a-person-checks-the-expected-outputs)
-4. **One small change at a time.** If you can't review it in about 15 minutes, split it.
-5. **Tests don't change to make code pass.** If a test looks wrong, a person decides.
-6. **Never merge code you can't explain.** Your name is on it, not the AI's.
-7. **Give it the right files, not all the files.** Less to read costs less, and the answers are better.
-8. **After two failed fixes, stop.** Start a new chat with what you learned. More tries in the same chat cost more and rarely help.
-9. **Measure before you make it faster.** Ask for proof, not for "optimized" code. [Why, with an example](#7-performance)
-10. **No passwords, keys or private data in a prompt.** Use made-up data, and only tools your company allows.
+1. **Design first, code second.**
+2. **Agree on examples before code.**
+3. **A person checks the expected outputs.** [Why?](#why-a-person-checks-the-expected-outputs)
+4. **One small change at a time.** You can review it in about 15 minutes.
+5. **Never change a test to make the code pass.**
+6. **Never merge code you can't explain.**
+7. **Give the AI the right files, not all the files.**
+8. **After two failed fixes, stop.** [Why?](#after-two-failed-fixes-stop)
+9. **Measure before you make it faster.** [Why?](#7-performance)
+10. **No passwords, keys or private data in a prompt.** Use only tools your company allows.
 
 ---
 
@@ -54,7 +41,7 @@ Still learning to program? Read [learning to code with AI](../quick101/coding_wi
 | **5. Review** | Read the change line by line | A **new chat** looks for mistakes | You can explain it |
 | **6. Keep** | Commit the design note, tests and code together | Drafts the note and the commit message | It's merged |
 
-Steps 1 and 2 are where you add the most value. They're also cheap: a few lines of text, and no code to throw away.
+Steps 1 and 2 are where you add the most value. They're also cheap: a mistake in the design is one sentence to fix. In finished code, it's a rewrite.
 
 **How much of this do I need?**
 
@@ -331,7 +318,48 @@ You pay for text the AI reads and writes, measured in **tokens** (pieces of word
 
 The last row is often the largest saving in data work.
 
-**Measure the right thing.** The AI bill is only one part. Count the cost of a *finished* change:
+### After two failed fixes, stop
+
+The AI fixes a bug. It still fails. It tries again. It still fails. **Don't ask a third time in the same chat.** Two misses usually mean that the AI has the wrong idea of the problem, or is missing a fact. Another try doesn't change that.
+
+**What happens if you continue**
+
+- **It builds on its own mistake.** The wrong idea stays in the chat, and the next answer starts from it.
+- **The code gets worse.** Each try leaves something behind: an extra `if`, a `try/except`, a changed test.
+- **You pay more for each try,** because the long chat is sent again.
+
+**Example:** a daily total is too high.
+
+| Try | The AI's fix | Result |
+|---|---|---|
+| 1 | Remove repeated rows at the end | Still too high |
+| 2 | Round the amounts | Still too high |
+| **Stop** | You look at one order, step by step. It is one row before the join, and two rows after it | **The cause: a customer has two addresses, so the join repeats the order** |
+| New chat | "The join repeats an order when a customer has two addresses. Use only the current address." | Fixed |
+
+The AI was repairing the total. The problem was in the join, and nobody had told it.
+
+**What to do**
+
+1. **Undo both tries.** Go back to the last version that worked, with Git.
+2. **Find one fact yourself.** Take the smallest input that fails, and look at the data after each step. Where is it wrong for the first time?
+3. **Start a new chat** with only what matters:
+
+```text
+Problem:   <what happens, and what should happen>
+Example:   <the smallest input that fails, and the correct output>
+I checked: <where the data is still right, and where it is wrong>
+Tried:     <fix 1> and <fix 2>. Neither worked, because <...>
+First explain the cause, and how to prove it. Don't change code yet.
+```
+
+4. **Still stuck?** Try a stronger model once, or ask a colleague. Maybe the design is wrong, not the code.
+
+Two is a guide, not a law. If the second try fails with a **new** error that brings you closer, that's progress. If the **same** problem is still there, stop.
+
+### Measure the right thing
+
+The AI bill is only one part. Count the cost of a *finished* change:
 
 ```text
 AI cost + your time to write, review and fix + bugs found later
