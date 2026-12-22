@@ -32,13 +32,13 @@ Still learning to program? Read [learning to code with AI](../quick101/coding_wi
 
 1. **Design first, code second.** A mistake in the design is one sentence to fix. In finished code, it's a rewrite.
 2. **Agree on examples before code.** Write down inputs and the exact outputs you expect.
-3. **A person checks the expected outputs.** If the AI writes the code *and* decides what is correct, nobody has checked anything.
+3. **A person checks the expected outputs.** If the AI writes the code *and* decides what is correct, nobody has checked anything. [Why, with an example](#why-a-person-checks-the-expected-outputs)
 4. **One small change at a time.** If you can't review it in about 15 minutes, split it.
 5. **Tests don't change to make code pass.** If a test looks wrong, a person decides.
 6. **Never merge code you can't explain.** Your name is on it, not the AI's.
 7. **Give it the right files, not all the files.** Less to read costs less, and the answers are better.
 8. **After two failed fixes, stop.** Start a new chat with what you learned. More tries in the same chat cost more and rarely help.
-9. **Measure before you make it faster.** Ask for proof, not for "optimized" code.
+9. **Measure before you make it faster.** Ask for proof, not for "optimized" code. [Why, with an example](#7-performance)
 10. **No passwords, keys or private data in a prompt.** Use made-up data, and only tools your company allows.
 
 ---
@@ -64,6 +64,52 @@ Steps 1 and 2 are where you add the most value. They're also cheap: a few lines 
 | New function, new rule, a bug | Steps 2 to 5 |
 | New pipeline, new service, many files | All steps, split into small changes |
 | Payments, security, deleting data | All steps, and a second person reviews |
+
+### Why a person checks the expected outputs
+
+A test compares what the code gives with what you **expect**. If the AI misunderstands your rule, it makes the same mistake in both. They match, the test passes, and the result is still wrong. The AI is marking its own homework.
+
+The rule: **"Orders of 100 or more get 10% off."** The AI reads it as "more than 100", and writes both parts:
+
+```python
+def price(total):
+    return total * 0.9 if total > 100 else total
+
+
+assert price(200) == 180
+assert price(100) == 100          # wrong, but the test passes
+print("tests pass")
+```
+
+Output:
+
+```text
+tests pass
+```
+
+A customer who spends exactly 100 pays 100, not 90. The test now **protects the bug**: when someone fixes the code, the test fails.
+
+Ask for the examples first, and the mistake is easy to see:
+
+| Order total | The AI expects | Your check, from the rule |
+|---|---|---|
+| 99 | 99 | Correct |
+| **100** | **100** | **Wrong.** "100 or more" includes 100, so it's 90 |
+| 200 | 180 | Correct |
+
+**How to check well**
+
+1. **Use the rule, not the code.** Work it out by hand, in a spreadsheet, or from a report you already trust.
+2. **Use small numbers.** Three rows you can add up in your head are better than 10,000 that you can't.
+3. **Look hardest at the edges:** exactly at the limit, empty, repeated, missing, wrong order.
+4. **You can't decide what is right?** Then the rule isn't clear. Ask the person who owns it, not the AI.
+5. **Then lock it.** The AI may change the code, but not the expected results.
+
+For a data pipeline, take 5 to 10 real cases, remove the private data, and work out the correct output by hand. Compare totals with a source you trust, such as last month's finance report.
+
+A second AI chat can look for mistakes too. It helps, but it can misread an unclear rule in the same way, so it doesn't replace your check.
+
+**In short:** the AI can write the questions. You decide the answers.
 
 ---
 
@@ -323,14 +369,64 @@ Cheap code that takes a day to review isn't cheap. To see if AI helps your team,
 
 ## 7. Performance
 
-AI often gives general advice: add a cache, use threads. That adds code to maintain, and may not touch the slow part.
+**Find out what is slow before you change anything. Afterwards, check that the change really helped.**
 
-1. **Set a target:** "10 million rows in under 5 minutes." Without one, you never finish.
-2. **Measure** with realistic data. See [Performance](python_performance.md).
-3. **Give the AI the measurement,** not only the code: "90% of the time is in this function. Here is the profile."
+If you only say "optimize this", the AI sees your code, but not where the time goes. So it guesses: add a cache, use threads, rewrite the loop. The result can be longer, no faster, and slightly wrong. The word "optimized" proves nothing. Two time measurements do.
+
+### Example: measure first
+
+This program removes blocked customers from 20,000 orders, and adds up the prices. Time each part:
+
+```python
+from time import perf_counter
+
+blocked = [f"c{n}" for n in range(0, 40_000, 2)]
+orders = [(f"c{n}", "10.50") for n in range(20_000)]
+
+
+def remove_blocked(orders, blocked):
+    return [order for order in orders if order[0] not in blocked]
+
+
+start = perf_counter()
+kept = remove_blocked(orders, blocked)
+print(f"remove blocked: {perf_counter() - start:.4f} s")
+
+start = perf_counter()
+total = sum(float(price) for _, price in kept)
+print(f"add up prices:  {perf_counter() - start:.4f} s")
+
+# One change: look up in a set, not in a list
+start = perf_counter()
+faster = remove_blocked(orders, set(blocked))
+print(f"with a set:     {perf_counter() - start:.4f} s")
+print("same result:", faster == kept)
+```
+
+Output (your times will differ):
+
+```text
+remove blocked: 1.3393 s
+add up prices:  0.0004 s
+with a set:     0.0013 s
+same result: True
+```
+
+- **Without measuring,** the AI may add a cache to the price conversion. That part takes almost no time, so the program is just as slow, and you have a cache to maintain.
+- **After measuring,** you change one word in the slow part. It's hundreds of times faster, and the last line proves that the result is the same.
+
+### Steps
+
+1. **Set a target:** "This job must finish in 5 minutes." Already fast enough? Stop here.
+2. **Measure** each part, with realistic data. See [Performance](python_performance.md).
+3. **Give the AI the numbers,** not only the code.
 4. **Ask for one change,** and what it costs in memory and in readability.
 5. **Measure again.** Then compare old and new outputs, as in [section 4](#4-maintain-code). Fast and wrong is worse than slow.
 6. **Not clearly faster? Undo it.**
+
+If the AI can't run your code, ask it for the commands, and measure yourself. "This should be 10 times faster" isn't proof. The prompt is in [section 8](#8-prompts-to-copy).
+
+In data work, the slow part is often reading too much data, or one bad join, not the Python code. Look at the query plan or the Spark UI before you ask for a rewrite.
 
 | In data work, ask first about | Because |
 |---|---|
@@ -381,6 +477,15 @@ First tell me who calls it and what could break. Then make the smallest
 change, and list every difference in behavior.
 ```
 
+**Make it faster**
+
+```text
+This job takes <40 minutes>. <35> of them are in <this join>. The target is
+<10 minutes>. Here is the measurement: <...>.
+Suggest one change, and what it costs in memory and readability. Show the time
+before and after on the same data, and check that the output is the same.
+```
+
 **Review, in a new chat**
 
 ```text
@@ -406,28 +511,18 @@ and how serious it is. If you find nothing, say so. Don't write new code.
 
 ## 10. Practice
 
-**1.** An AI wrote both this function and its test. The rule is: "an order of 100 or more gets 10% off." The test passes. What is wrong?
+**1.** The rule is: "Delivery is free for members, and for orders over 50." The AI drafts these examples. Which expected result is wrong, and which case is missing?
 
-```python
-def price(total):
-    return total * 0.9 if total > 100 else total
-
-
-assert price(200) == 180
-assert price(50) == 50
-print("tests pass")
-```
-
-Output:
-
-```text
-tests pass
-```
+| Member | Order total | Expected delivery |
+|---|---|---|
+| Yes | 20 | Free |
+| No | 60 | Free |
+| No | 50 | Free |
 
 <details>
 <summary>Answer</summary>
 
-An order of exactly 100 gets no discount, because the code uses `>`. The test doesn't check 100. A table made from the **rule** would have a row for the limit: 99, 100 and 101.
+The third row. "Over 50" doesn't include 50, so this customer pays. If you aren't sure that the rule means this, ask its owner. The missing case is the normal one: not a member, and a small order, such as 20. That customer pays too.
 
 </details>
 
