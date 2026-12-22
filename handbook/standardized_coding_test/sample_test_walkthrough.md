@@ -142,7 +142,7 @@ print(result)  # Expected: [0,2]
 nums = [-1,0,1,2]
 target = 1
 result = twoSum(nums, target)
-print(result)  # Expected: [0,3] (-1 + 2 = 1)
+print(result)  # Expected: [1,2] (0 + 1 = 1). [0,3] is also a valid pair (-1 + 2 = 1)
 # ✓ CORRECT
 ```
 

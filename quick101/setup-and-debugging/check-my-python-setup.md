@@ -80,8 +80,8 @@ print(sys.executable)
 ```shell
 # Method 1: Using pip show
 pip show package_name
-pip show package_name | grep Requires: --> direct dependencies
-pip show package_name | grep Required-by: --> packages that depend on this one
+pip show package_name | grep Requires:      # direct dependencies
+pip show package_name | grep Required-by:   # packages that depend on this one
 # Example:
 pip show requests   # Shows metadata including dependencies
 
@@ -93,9 +93,8 @@ pipdeptree -p package_name  # Shows dependency tree for specific package
 ## List/Print the dependencies for not yet installed packages
 
 ```shell
-# Method 1: Using pip show --no-deps
-pip download package_name --no-deps
-pip show --no-deps package_name.whl
+# Method 1: Ask pip what it would install, without installing it (pip 22.2 or later)
+python -m pip install --dry-run package_name
 
 # Method 2: Using yolk3k
 pip install yolk3k
@@ -111,9 +110,9 @@ pip-compile --no-annotate --no-emit-index-url <(echo "package_name")
 
 > For installed packages: **pip show package_name**
 
-> For uninstalled packages:
-> Check the PyPI website or
-> use pip download followed by pip show
+> For packages that aren't installed yet:
+> check the PyPI website or use **pip install --dry-run package_name**.
+> `pip show` works only for installed packages. It can't read a `.whl` file.
 
 ## Custom script
 
@@ -124,79 +123,140 @@ pip-compile --no-annotate --no-emit-index-url <(echo "package_name")
 - All dependencies (including transitive/nested dependencies)
 
 ```shell
+# run these from the quick101 folder
+
 # analyze only
-python [package_dependency_analyzer.py](package_dependency_analyzer.py) <package name>
+python package_dependency_analyzer.py requests
 
 # analyze and auto install as needed
-python [package_dependency_analyzer.py](package_dependency_analyzer.py) <package name> --install
+python package_dependency_analyzer.py requests --install
 ```
+
+The script: [package_dependency_analyzer.py](../package_dependency_analyzer.py)
+
+The script needs `pkg_resources`, which recent Python versions don't include. If you get
+`No module named 'pkg_resources'`, use `pipdeptree` (Method 2 above) instead.
 
 # Errors and how to handle
 
-## Question
+## A library is missing: `ModuleNotFoundError`
 
 ```text
-I have python files in
-folder1
-folder2
-foldern
-
-file11.py on folder1 is import file21 from folder2
-as
-from folder2 import file21
-
-getting error ModuleNotFoundError : No module named folder2 found
+ModuleNotFoundError: No module named 'requests'
 ```
 
-## Fix options
+**What it means:** the Python running your program can't find `requests`. Usually it isn't installed, or it's installed
+in a different Python.
 
-This is a common Python import error that occurs when trying to import modules from different directories. Let me help
-you fix this issue.
+**Fix it in three steps.** If your project has a `.venv`, activate it first (see [virtaul-env.md](virtaul-env.md)).
 
-There are several ways to solve this:
+1. Check which Python you're using:
 
-1. The simplest solution is to add an empty `__init__.py` file in each folder to make them Python packages:
+   ```bash
+   python -c "import sys; print(sys.executable)"
+   ```
 
-```
-.
+2. Check whether that Python has the library:
+
+   ```bash
+   python -m pip show requests
+   ```
+
+3. If it isn't found, install it:
+
+   ```bash
+   python -m pip install requests
+   ```
+
+Use `python -m pip`, not just `pip`. The library then goes into the same Python that you checked.
+On a Mac or Linux without a `.venv`, the command may be `python3` instead of `python`.
+
+**Still failing?**
+
+| Check | What to do |
+|---|---|
+| Your editor or notebook uses another Python | Select the Python in `.venv`. In a notebook, install with `%pip install requests`. |
+| The install name and import name differ | Install `pyyaml`, but write `import yaml`. See the table below. |
+| Your own file has the library's name | Rename it. A file called `requests.py` hides the real library. The error is often different, such as `module 'requests' has no attribute 'get'`. |
+| pip says `externally-managed-environment` | Create a `.venv` and install there. See [break_system_packages.md](break_system_packages.md). |
+| pip can't find or download the library | See [pip-install-errors.md](pip-install-errors.md). |
+
+**Common libraries with two names:**
+
+| You install | You import |
+|---|---|
+| `pyyaml` | `yaml` |
+| `scikit-learn` | `sklearn` |
+| `beautifulsoup4` | `bs4` |
+| `pillow` | `PIL` |
+| `python-dotenv` | `dotenv` |
+| `opencv-python` | `cv2` |
+
+**Watch out:** don't install a library just because its name matches the import. Check the name in the library's own
+documentation first, because a different package may have that name.
+
+## Your own folder isn't found
+
+```text
+project/
 ├── folder1/
-│   ├── __init__.py  (empty file)
-│   └── file11.py
-├── folder2/
-│   ├── __init__.py  (empty file)
-│   └── file21.py
-└── foldern/
-    └── __init__.py  (empty file)
+│   └── file11.py      <- contains: from folder2 import file21
+└── folder2/
+    └── file21.py
 ```
 
-2. Modify your import statement in file11.py to use relative imports:
+Running `python folder1/file11.py` gives:
 
-```python
-# In file11.py
-from ..folder2 import file21
+```text
+ModuleNotFoundError: No module named 'folder2'
 ```
 
-3. Add the parent directory to the Python path. You can do this by:
+**Why:** when you run a file directly, Python looks for imports in **that file's folder** (`folder1`), not in the folder
+you're standing in. It never looks in `project`, so it can't see `folder2`.
 
-a) Adding this at the beginning of file11.py:
-
-```python
-import sys
-import os
-
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from folder2 import file21
-```
-
-b) Or setting the PYTHONPATH environment variable to include the parent directory:
+**Best fix:** go to the parent folder and run the file as a module. Use dots and leave out `.py`:
 
 ```bash
-# On Unix/Linux/MacOS
-export PYTHONPATH="/path/to/parent/directory:$PYTHONPATH"
-
-# On Windows
-set PYTHONPATH=C:\path\to\parent\directory;%PYTHONPATH%
+cd project
+python -m folder1.file11
 ```
+
+With `-m`, Python also looks in the current folder, so it finds `folder2`.
+
+**Other ways:**
+
+- **For a project you'll keep:** make it installable, then run `python -m pip install -e .` once.
+  See [python_module_path_setup.md](python_module_path_setup.md).
+- **Set `PYTHONPATH`** to the parent folder. It lasts only for the current terminal window:
+
+  ```bash
+  # macOS or Linux
+  export PYTHONPATH="/path/to/project:$PYTHONPATH"
+  ```
+
+  ```bat
+  :: Windows Command Prompt
+  set PYTHONPATH=C:\path\to\project;%PYTHONPATH%
+  ```
+
+- **Quick workaround:** add the parent folder at the top of `file11.py`, before the import. It works, but every file
+  needs it:
+
+  ```python
+  import sys
+  from pathlib import Path
+
+  sys.path.append(str(Path(__file__).resolve().parent.parent))
+  from folder2 import file21
+  ```
+
+**Watch out:**
+
+- **Adding `__init__.py` doesn't fix this error by itself.** It marks a folder as a package, but it doesn't change where
+  Python looks. It's still good to add one to each folder of a real package.
+- **`from ..folder2 import file21` doesn't work here.** The two dots mean "one package up", but `project` isn't a
+  package. It fails with `attempted relative import with no known parent package` or
+  `attempted relative import beyond top-level package`.
 
 ## Debug stacktrace 
 strace -s 1024 > /tmp/why.txt -f python your_script.py

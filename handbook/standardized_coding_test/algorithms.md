@@ -2371,6 +2371,124 @@ print(is_palindrome("A man, a plan, a canal: Panama"))
 
 ---
 
+## 14. Number Patterns
+
+These problems look hard until you spot the number rule behind them.
+
+### Greatest Common Divisor and Coprime Numbers
+
+The **greatest common divisor (GCD)** is the largest number that divides both numbers. Two numbers are **coprime** when their GCD is 1: `gcd(5, 8)` is 1, so they are coprime. `gcd(4, 6)` is 2, so they aren't.
+
+**Problem:** find the k-th positive number that is coprime with every number in a list.
+
+**Idea:** a number is coprime with 12 when it isn't divisible by 2 or 3, the **prime factors** of 12. So collect the prime factors once, then check only those.
+
+```python
+import math
+
+
+def prime_factors(n: int) -> set[int]:
+    factors = set()
+    divisor = 2
+    while divisor * divisor <= n:      # no need to go past the square root
+        while n % divisor == 0:
+            factors.add(divisor)
+            n //= divisor
+        divisor += 1
+    if n > 1:                          # what is left is a prime number
+        factors.add(n)
+    return factors
+
+
+def kth_coprime(numbers: list[int], k: int) -> int:
+    if k < 1 or any(n < 1 for n in numbers):
+        raise ValueError("k and all numbers must be 1 or more")
+    primes = set()
+    for n in numbers:
+        primes |= prime_factors(n)
+    candidate = 0
+    while k > 0:
+        candidate += 1
+        if all(candidate % p != 0 for p in primes):
+            k -= 1
+    return candidate
+
+
+print(math.gcd(4, 6), math.gcd(5, 8))
+print(prime_factors(12))
+print(kth_coprime([4, 6], 3))
+# Output: 2 1
+# Output: {2, 3}
+# Output: 7   (the coprime numbers are 1, 5, 7, 11, ...)
+# Time to collect the factors: O(n × √m), for n numbers up to m
+```
+
+**Watch out:** check for 0 first. 0 divided by 2 is always 0, so a loop that keeps dividing may never end.
+
+### Missing Number
+
+**Problem:** a list holds every number from 0 to n except one. Find the missing one.
+
+**Idea:** the numbers 0 to n add up to `n × (n + 1) / 2`. The difference from the real sum is the missing number.
+
+```python
+def missing_number(numbers: list[int]) -> int:
+    n = len(numbers)
+    return n * (n + 1) // 2 - sum(numbers)
+
+
+print(missing_number([3, 0, 1]))
+# Output: 2
+# Time: O(n), Space: O(1)
+```
+
+### Pairs Whose Sum Divides Evenly
+
+**Problem:** count the pairs whose sum is divisible by `k`.
+
+**Idea:** only the **remainder** matters. With `k = 5`, a number with remainder 2 needs one with remainder 3. Count the remainders seen so far, instead of comparing every pair.
+
+```python
+def count_divisible_pairs(numbers: list[int], k: int) -> int:
+    seen = [0] * k                     # seen[r] = how many numbers so far had remainder r
+    pairs = 0
+    for n in numbers:
+        remainder = n % k
+        pairs += seen[(k - remainder) % k]   # % k turns k into 0 when the remainder is 0
+        seen[remainder] += 1
+    return pairs
+
+
+print(count_divisible_pairs([1, 4, 2, 3, 5, 10], 5))
+# Output: 3   (1+4, 2+3, 5+10)
+# Time: O(n + k) instead of O(n²), Space: O(k)
+```
+
+### Why Does a Sliding Window Fail with Negative Numbers?
+
+To find a slice with a given sum, a sliding window adds numbers until the sum is too big, then drops numbers from the left. That works only if **adding a number never makes the sum smaller**. A negative number breaks this rule.
+
+Instead, remember the running totals you have seen:
+
+```python
+def has_slice_with_sum(numbers: list[int], target: int) -> bool:
+    seen = {0}                         # running totals so far
+    total = 0
+    for n in numbers:
+        total += n
+        if total - target in seen:
+            return True
+        seen.add(total)
+    return False
+
+
+print(has_slice_with_sum([4, -3, 2], 3))
+# Output: True   (4 - 3 + 2; a sliding window drops the 4 too early and misses it)
+# Time: O(n) on average, Space: O(n)
+```
+
+---
+
 ## Algorithm Use Cases Guide
 
 ### Real-World Applications for Each Algorithm
@@ -2717,17 +2835,17 @@ def is_rate_limited(user_id, max_calls=100, time_window=60):
 ```python
 # Stock analysis: moving average
 def moving_average(prices, window_size):
-    averages = []
     window_sum = sum(prices[:window_size])
+    averages = [window_sum / window_size]          # the first window
 
     for i in range(window_size, len(prices)):
-        averages.append(window_sum / window_size)
         window_sum = window_sum - prices[i - window_size] + prices[i]
+        averages.append(window_sum / window_size)
 
     return averages
 
 prices = [10, 20, 30, 40, 50, 60]
-print(moving_average(prices, 3))  # [20, 30, 40, 50]
+print(moving_average(prices, 3))  # [20.0, 30.0, 40.0, 50.0]
 # Use Case: Financial analysis, video streaming, network monitoring
 ```
 

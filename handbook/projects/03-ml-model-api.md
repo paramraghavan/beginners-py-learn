@@ -146,10 +146,10 @@ class DataPreprocessor:
         for col in null_cols:
             if df[col].dtype == 'float64':
                 # Numeric: fill with median
-                df[col].fillna(df[col].median(), inplace=True)
+                df[col] = df[col].fillna(df[col].median())
             else:
                 # Categorical: fill with mode
-                df[col].fillna(df[col].mode()[0], inplace=True)
+                df[col] = df[col].fillna(df[col].mode()[0])
 
         print(f"Handled missing values for: {null_cols.tolist()}")
         return df
@@ -442,8 +442,8 @@ class CustomerData(BaseModel):
     internet_service: str  # DSL, Fiber optic, No
     # ... more features
 
-    class Config:
-        json_schema_extra = {
+    model_config = {
+        "json_schema_extra": {
             "example": {
                 "tenure": 24,
                 "monthly_charges": 65.5,
@@ -452,6 +452,7 @@ class CustomerData(BaseModel):
                 "internet_service": "Fiber optic"
             }
         }
+    }
 
 class PredictionResponse(BaseModel):
     churn_probability: float
@@ -464,7 +465,7 @@ def predict(data: CustomerData):
     """Predict churn for a customer"""
     try:
         # Convert to dataframe
-        customer_df = pd.DataFrame([data.dict()])
+        customer_df = pd.DataFrame([data.model_dump()])
 
         # Preprocess
         customer_encoded = preprocessor.encode_categorical(customer_df, fit=False)

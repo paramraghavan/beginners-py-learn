@@ -6,11 +6,13 @@ Python lessons, exercises, and practical examples—from basic syntax to web dev
 
 | Your goal | Start with                                                                                                                 |
 | --- |----------------------------------------------------------------------------------------------------------------------------|
+| New to Python | [Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html): your first programs (Part 1), then files, libraries and tests (Part 2). A web page with search, exercises and interview questions. |
 | Learn Python step by step | [Python Study Guide](handbook/python-study-guide.md)                                                                       |
 | Browse the curriculum | [Handbook Index](handbook/PYTHON_HANDBOOK.md)                                                                              |
 | Practice with code | [Numbered lessons](src/) and [exercises](src/exercises/)                                                                   |
 | Look up syntax quickly | [Quick Reference Cards](handbook/quick-reference-cards.md)                                                                 |
 | Prepare for interviews | [Interview Preparation](handbook/interview-prep-supplement.md)                                                             |
+| Copy a working project | [Starter Project](handbook/projects/starter-project/README.md): logging, error handling, settings, retries and tests included |
 | Build something | [Capstone Projects](handbook/projects/README.md)                                                                           |
  |Help| [self-help.md](quick101/self-help.md), [check-my-python-setup.md](quick101/setup-and-debugging/check-my-python-setup.md), [env.md](quick101/env.md) |
 
@@ -59,6 +61,7 @@ For more setup help, see [Jupyter setup](python_environment_setup.md), [Conda en
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Python fundamentals            | [Study Guide](handbook/python-study-guide.md), [beginner cheatsheet](cheatsheet/python-beginner-cheatsheet.md), [self-help: `help()`, `dir()`, operators and modules](quick101/self-help.md)                    |
 | Classes and Python features    | [Object-oriented basics](quick101/ooo-basics.md), [OOP in Python 3](handbook/python_oop.md), [ten useful features](handbook/10_python_features_you_should_be_using.md), [advanced examples](src/advance_stuff/) |
+| Strings, regex and dates | [Strings, Regular Expressions and Dates](handbook/python_strings_regex_dates.md) |
 | Design patterns                | [Python Design Patterns](handbook/python_design_patterns.md), [Patterns in the Standard Library](handbook/python_stdlib_patterns.md)                                                                            |
 | Data structures and algorithms | [DSA notes](dsa/data-structures-algorithms.md), [implementation examples](src/advance_stuff/data_structure/)                                                                                                    |
 | Concurrency                    | [Threading and Locks](handbook/python_threading_locks_guide.md)                                                                                                                                                 |

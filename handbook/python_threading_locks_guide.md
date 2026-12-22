@@ -739,8 +739,6 @@ class PriorityWorkerPool:
         while self.running:
             try:
                 task = self.task_queue.get(timeout=1)
-                if task is None:  # Poison pill
-                    break
 
                 print(f"Worker {worker_id} processing {task.task_id} (priority {task.priority})")
 
@@ -778,9 +776,9 @@ class PriorityWorkerPool:
 
     def shutdown(self):
         """Shutdown workers"""
+        # Workers check self.running at least once a second, because of get(timeout=1).
+        # Don't put None in a PriorityQueue: it can't be compared with other items.
         self.running = False
-        for _ in range(self.num_workers):
-            self.task_queue.put(None)
 
         for worker in self.workers:
             worker.join()
@@ -1241,15 +1239,18 @@ class MultiQueueSystem:
         while self.running:
             task = None
 
-            # Try queues in priority order
+            # Try queues in priority order, and remember which queue the task came from
             try:
-                task = self.urgent_queue.get_nowait()
+                source = self.urgent_queue
+                task = source.get_nowait()
             except queue.Empty:
                 try:
-                    task = self.normal_queue.get_nowait()
+                    source = self.normal_queue
+                    task = source.get_nowait()
                 except queue.Empty:
                     try:
-                        task = self.batch_queue.get(timeout=1)
+                        source = self.batch_queue
+                        task = source.get(timeout=1)
                     except queue.Empty:
                         continue
 
@@ -1270,6 +1271,7 @@ class MultiQueueSystem:
                     self.stats[task.task_type] += 1
 
                 print(f"  Consumer {consumer_id} completed {task.task_id}")
+                source.task_done()  # without this, queue.join() waits forever
 
     def start(self, num_producers: int = 2, num_consumers: int = 3, tasks_per_producer: int = 10):
         """Start the system"""

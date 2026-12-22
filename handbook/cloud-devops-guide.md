@@ -84,7 +84,7 @@ Docker is a containerization platform that packages applications with dependenci
 
 | Concept | Meaning | Example |
 |---------|---------|---------|
-| **Image** | Blueprint/template | `python:3.10` |
+| **Image** | Blueprint/template | `python:3.13` |
 | **Container** | Running instance of image | Process running your app |
 | **Registry** | Image repository | Docker Hub, ECR, GCR |
 | **Volume** | Persistent storage | Database files |
@@ -94,7 +94,7 @@ Docker is a containerization platform that packages applications with dependenci
 
 ```dockerfile
 # Base image
-FROM python:3.10-slim
+FROM python:3.13-slim
 
 # Set working directory
 WORKDIR /app
@@ -198,7 +198,7 @@ docker run -v myvolume:/data image
 FROM python
 
 # ✅ GOOD - Specific version
-FROM python:3.10.12-slim
+FROM python:3.13.7-slim
 ```
 
 ### 2. Minimize Layer Count
@@ -229,13 +229,13 @@ COPY . .
 
 ```dockerfile
 # Build stage
-FROM python:3.10 AS builder
+FROM python:3.13 AS builder
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --user -r requirements.txt
 
 # Runtime stage (smaller image)
-FROM python:3.10-slim
+FROM python:3.13-slim
 WORKDIR /app
 COPY --from=builder /root/.local /root/.local
 COPY . .
@@ -278,10 +278,10 @@ HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
 
 ```dockerfile
 # ✅ GOOD - 150MB
-FROM python:3.10-slim
+FROM python:3.13-slim
 
 # ❌ BAD - 900MB
-FROM python:3.10
+FROM python:3.13
 ```
 
 ### 9. Environment Variables
@@ -666,7 +666,7 @@ jobs:
       # 2. Setup Python
       - uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: '3.13'
 
       # 3. Install dependencies
       - run: pip install -r requirements.txt
@@ -745,7 +745,7 @@ jobs:
 
       - uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: '3.13'
           cache: 'pip'
 
       - run: pip install -r requirements.txt
@@ -823,7 +823,7 @@ jobs:
 # Setup Python
 - uses: actions/setup-python@v4
   with:
-    python-version: '3.10'
+    python-version: '3.13'
 
 # Cache dependencies
 - uses: actions/cache@v3
@@ -955,7 +955,7 @@ service: my-api
 
 provider:
   name: aws
-  runtime: python3.10
+  runtime: python3.13
   region: us-east-1
 
 functions:
@@ -1122,7 +1122,7 @@ SECRET_KEY=dev-secret-key
 ### Configuration Management
 
 ```python
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict  # pip install pydantic-settings
 
 class Settings(BaseSettings):
     # Database
@@ -1139,8 +1139,7 @@ class Settings(BaseSettings):
     api_host: str = "0.0.0.0"
     api_port: int = 8000
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env")
 
 settings = Settings()
 ```

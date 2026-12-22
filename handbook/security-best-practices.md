@@ -74,7 +74,7 @@ User Input → Validation → Processing → Output
 ### Basic Validation
 
 ```python
-from pydantic import BaseModel, validator, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator  # EmailStr needs: pip install "pydantic[email]"
 from typing import Optional
 
 class UserSignup(BaseModel):
@@ -83,7 +83,8 @@ class UserSignup(BaseModel):
     password: str
     age: int
 
-    @validator('username')
+    @field_validator('username')
+    @classmethod
     def validate_username(cls, v):
         if len(v) < 3:
             raise ValueError('Username must be at least 3 characters')
@@ -91,7 +92,8 @@ class UserSignup(BaseModel):
             raise ValueError('Username must be alphanumeric')
         return v
 
-    @validator('password')
+    @field_validator('password')
+    @classmethod
     def validate_password(cls, v):
         if len(v) < 8:
             raise ValueError('Password must be at least 8 characters')
@@ -101,7 +103,8 @@ class UserSignup(BaseModel):
             raise ValueError('Password must contain digit')
         return v
 
-    @validator('age')
+    @field_validator('age')
+    @classmethod
     def validate_age(cls, v):
         if v < 13:
             raise ValueError('User must be at least 13 years old')
@@ -383,7 +386,7 @@ def validate_password(password: str) -> Tuple[bool, str]:
 
 # Test
 is_valid, message = validate_password("WeakPassword")
-print(message)  # "Password must be at least 12 characters"
+print(message)  # "Password must contain digit" (it has 12 characters, but no digit)
 ```
 
 ### Password Hashing
@@ -449,7 +452,7 @@ class User(Base):
 
 ```python
 from fastapi import FastAPI, Depends, HTTPException
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import jwt
 
 SECRET_KEY = "your-secret-key-change-in-production"
@@ -460,9 +463,9 @@ def create_access_token(data: dict, expires_delta: timedelta = None):
     to_encode = data.copy()
 
     if expires_delta:
-        expire = datetime.utcnow() + expires_delta
+        expire = datetime.now(timezone.utc) + expires_delta
     else:
-        expire = datetime.utcnow() + timedelta(hours=1)
+        expire = datetime.now(timezone.utc) + timedelta(hours=1)
 
     to_encode.update({"exp": expire})
 
@@ -705,7 +708,8 @@ uploads_dir = "/app/uploads"  # Outside static/public directories
 ### Secure Configuration
 
 ```python
-from pydantic import BaseSettings, SecretStr
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict  # pip install pydantic-settings
 
 class Settings(BaseSettings):
     # Secrets (shouldn't be logged)
@@ -717,8 +721,7 @@ class Settings(BaseSettings):
     database_url: str
     debug: bool = False
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(env_file=".env")
 
 settings = Settings()
 

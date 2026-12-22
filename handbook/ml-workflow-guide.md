@@ -178,9 +178,9 @@ df_clean = df.dropna()  # Remove rows with any NaN
 df_clean = df.dropna(subset=['age', 'salary'])  # Specific columns
 
 # Fill missing values
-df['age'].fillna(df['age'].median(), inplace=True)  # Median
-df['category'].fillna('Unknown', inplace=True)      # Constant
-df['price'].fillna(method='ffill', inplace=True)    # Forward fill
+df['age'] = df['age'].fillna(df['age'].median())     # Median
+df['category'] = df['category'].fillna('Unknown')    # Constant
+df['price'] = df['price'].ffill()                    # Forward fill
 
 # More sophisticated imputation
 from sklearn.impute import SimpleImputer, KNNImputer

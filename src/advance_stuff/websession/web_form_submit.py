@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.DEBUG)
 class WebFormSession:
     def __init__(self):
         self.session = self._create_session()
-        self.base_url = 'https://goanywhereclt.bkiconnect.com'
+        self.base_url = 'https://forms.example.com'
 
     def _create_session(self):
         session = requests.Session()

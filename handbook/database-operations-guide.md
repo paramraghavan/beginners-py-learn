@@ -194,10 +194,14 @@ with get_db() as db:
 
 ```python
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
-from sqlalchemy.ext.declarative import declarative_base
-from datetime import datetime
+from sqlalchemy.orm import declarative_base
+from datetime import datetime, timezone
 
 Base = declarative_base()
+
+def utc_now():
+    """The current time, with its UTC zone attached."""
+    return datetime.now(timezone.utc)
 
 class User(Base):
     __tablename__ = "users"
@@ -207,8 +211,8 @@ class User(Base):
     email = Column(String(100), unique=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
     is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
     def __repr__(self):
         return f"<User(username='{self.username}', email='{self.email}')>"
@@ -311,7 +315,7 @@ user = session.query(User).filter_by(id=1).first()
 user = session.query(User).filter(User.id == 1).first()
 
 # Get by primary key
-user = session.query(User).get(1)
+user = session.get(User, 1)
 
 # Count
 count = session.query(User).count()
@@ -393,7 +397,6 @@ min_age = session.query(func.min(User.age)).scalar()
 max_age = session.query(func.max(User.age)).scalar()
 
 # Group by
-from sqlalchemy import group_by
 results = session.query(
     User.city,
     func.count(User.id).label('count')
@@ -644,7 +647,7 @@ session.add(user)
 session.commit()
 
 # Update related data
-author = session.query(Author).get(1)
+author = session.get(Author, 1)
 author.books.append(Book(title="New Book"))
 session.commit()
 ```
@@ -719,8 +722,9 @@ print(sql)
 ### User Authentication
 
 ```python
-from datetime import datetime, timedelta
 import bcrypt
+
+# Base and utc_now come from "Define Base Model" above
 
 class User(Base):
     __tablename__ = "users"
@@ -730,7 +734,7 @@ class User(Base):
     email = Column(String(100), unique=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
     is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
     def set_password(self, password: str):
         """Hash and set password"""
@@ -760,14 +764,13 @@ if user.verify_password("secure_password"):
 ### Soft Deletes
 
 ```python
-from datetime import datetime
-
+# Base and utc_now come from "Define Base Model" above
 class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True)
     username = Column(String(50))
-    deleted_at = Column(DateTime, nullable=True)
+    deleted_at = Column(DateTime(timezone=True), nullable=True)
 
     @property
     def is_deleted(self) -> bool:
@@ -775,7 +778,7 @@ class User(Base):
 
     def soft_delete(self):
         """Mark as deleted without removing from database"""
-        self.deleted_at = datetime.utcnow()
+        self.deleted_at = utc_now()
         session.commit()
 
     def restore(self):
@@ -853,8 +856,7 @@ authors = session.query(Author).outerjoin(Book).options(
 ### Audit Trail
 
 ```python
-from datetime import datetime
-
+# Base and utc_now come from "Define Base Model" above
 class AuditLog(Base):
     __tablename__ = "audit_logs"
 
@@ -865,7 +867,7 @@ class AuditLog(Base):
     old_values = Column(String)  # JSON
     new_values = Column(String)  # JSON
     changed_by = Column(String(50))
-    changed_at = Column(DateTime, default=datetime.utcnow)
+    changed_at = Column(DateTime(timezone=True), default=utc_now)
 
 def log_change(session, entity, action, old_values, new_values, user_id):
     """Log database change"""
@@ -921,12 +923,12 @@ def create_user(roles=None):
 ```python
 # ❌ BAD - Session not closed
 session = SessionLocal()
-user = session.query(User).get(1)
+user = session.get(User, 1)
 print(user.created_at)  # Might fail if lazy-loaded outside session
 
 # ✅ GOOD - Use context manager
 with get_db() as session:
-    user = session.query(User).get(1)
+    user = session.get(User, 1)
     print(user.created_at)
 ```
 
@@ -934,12 +936,12 @@ with get_db() as session:
 
 ```python
 # ❌ BAD
-user = session.query(User).get(1)
+user = session.get(User, 1)
 session.commit()  # Expires objects
 print(user.username)  # Detached instance warning
 
 # ✅ GOOD
-user = session.query(User).get(1)
+user = session.get(User, 1)
 username = user.username  # Access before commit
 session.commit()
 ```
@@ -1217,7 +1219,7 @@ def get_user_with_cache(user_id):
         return json.loads(cached)
 
     # Query database
-    user = session.query(User).get(user_id)
+    user = session.get(User, user_id)
     if user:
         # Cache for 1 hour
         r.setex(
@@ -1235,7 +1237,7 @@ def get_user_with_cache(user_id):
 
 # Invalidate cache after update
 def update_user(user_id, **kwargs):
-    user = session.query(User).get(user_id)
+    user = session.get(User, user_id)
     for key, value in kwargs.items():
         setattr(user, key, value)
     session.commit()
@@ -1328,7 +1330,7 @@ class Order(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     total = Column(Float)
     status = Column(String(20))
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
 class OrderItem(Base):
     __tablename__ = "order_items"
@@ -1348,7 +1350,7 @@ class Post(Base):
     title = Column(String(255), nullable=False)
     content = Column(Text)
     author_id = Column(Integer, ForeignKey("users.id"))
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
 class Comment(Base):
     __tablename__ = "comments"
@@ -1356,7 +1358,7 @@ class Comment(Base):
     post_id = Column(Integer, ForeignKey("posts.id"))
     author_id = Column(Integer, ForeignKey("users.id"))
     content = Column(Text)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 ```
 
 ---

@@ -260,7 +260,7 @@ print(f"I am {age} years old")             # Better: f-strings handle it
 | Type | Mutable? | Ordered? | Duplicates? | Example | When to use |
 |---|---|---|---|---|---|
 | `int` | N/A | N/A | N/A | `42` | Counting, indexing |
-| `float` | N/A | N/A | N/A | `3.14` | Measurements, money |
+| `float` | N/A | N/A | N/A | `3.14` | Measurements (for money, use `decimal.Decimal`) |
 | `str` | No | Yes | Yes | `"hello"` | Text |
 | `list` | Yes | Yes | Yes | `[1, 2, 3]` | Ordered collection that changes |
 | `tuple` | No | Yes | Yes | `(1, 2, 3)` | Fixed data (coordinates, records) |
@@ -387,7 +387,7 @@ print(10 + 3)    # 13     Addition
 print(10 - 3)    # 7      Subtraction
 print(10 * 3)    # 30     Multiplication
 print(10 / 3)    # 3.333  Float division (always returns float)
-print(10 // 3)   # 3      Floor division (drops the decimal)
+print(10 // 3)   # 3      Floor division (rounds down, so -7 // 2 is -4)
 print(10 % 3)    # 1      Modulo (remainder after division)
 print(10 ** 3)   # 1000   Power (10 to the 3rd)
 
@@ -445,7 +445,7 @@ print(a == b)    # True  - same values
 print(a is b)    # False - different objects (two separate lists)
 print(a is c)    # True  - c points to the same list as a
 
-# RULE: Only use 'is' for None, True, False
+# RULE: Use 'is' for None. For True/False, write 'if flag:' or 'if not flag:'
 if result is None:
     print("No result yet")
 ```
@@ -600,7 +600,7 @@ for i in range(10000):
     parts.append(str(i))
 result = "".join(parts)  # FAST
 
-# BEST - use list comprehension + join
+# BEST - use a generator expression + join
 result = "".join(str(i) for i in range(10000))
 ```
 
@@ -875,18 +875,12 @@ for i in range(10):
 # Output: 1, 3, 5, 7, 9
 
 # for/else - the else block runs if the loop completed WITHOUT break
-def find_prime(n):
-    """Check if n is prime."""
-    if n < 2:
-        return False
+for n in range(2, 20):
     for i in range(2, int(n**0.5) + 1):
         if n % i == 0:
-            return False  # Not prime, divisible by i
-    return True  # No divisor found, it's prime
-
-for n in range(2, 20):
-    if find_prime(n):
-        print(f"{n} is prime")
+            break  # Not prime, divisible by i
+    else:
+        print(f"{n} is prime")  # No break, so no divisor was found
 ```
 
 ### 2.6 Comments & Documentation
@@ -5035,7 +5029,7 @@ import re
 text = "Contact alice@example.com or bob@test.org. Call 555-123-4567 on 2024-01-15."
 
 # findall - find ALL matches
-emails = re.findall(r'[\w.+-]+@[\w-]+\.[\w.]+', text)
+emails = re.findall(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+', text)
 print(emails)  # ['alice@example.com', 'bob@test.org']
 
 dates = re.findall(r'\d{4}-\d{2}-\d{2}', text)
@@ -5056,7 +5050,7 @@ cleaned = re.sub(r'\d{3}-\d{3}-\d{4}', '[PHONE REDACTED]', text)
 print(cleaned)
 
 # compile - pre-compile for reuse (faster in loops)
-email_pattern = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
+email_pattern = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 matches = email_pattern.findall(some_large_text)
 ```
 
@@ -5090,11 +5084,10 @@ two_hours_later = now + timedelta(hours=2)
 diff = datetime(2024, 12, 31) - datetime(2024, 1, 1)
 print(f"{diff.days} days")  # 365 days
 
-# Timezones (pip install pytz)
-import pytz
-est = pytz.timezone('US/Eastern')
-now_est = datetime.now(est)
-print(f"EST: {now_est.strftime('%Y-%m-%d %H:%M %Z')}")
+# Timezones (built in since Python 3.9; on Windows, also: pip install tzdata)
+from zoneinfo import ZoneInfo
+now_ny = datetime.now(ZoneInfo("America/New_York"))
+print(f"New York: {now_ny.strftime('%Y-%m-%d %H:%M %Z')}")
 ```
 
 ---
@@ -5148,19 +5141,22 @@ def cpu_heavy(n):
     total = sum(i * i for i in range(n))
     return total
 
-# Threading: NOT faster for CPU work (GIL blocks parallel execution)
-start = time.perf_counter()
-threads = [Thread(target=cpu_heavy, args=(5_000_000,)) for _ in range(4)]
-for t in threads: t.start()
-for t in threads: t.join()
-print(f"Threads: {time.perf_counter() - start:.2f}s")  # ~4s (serial!)
+# The guard is needed: a new process may import this file again.
+# Save this as a .py file and run it as a script.
+if __name__ == "__main__":
+    # Threading: NOT faster for CPU work (GIL blocks parallel execution)
+    start = time.perf_counter()
+    threads = [Thread(target=cpu_heavy, args=(5_000_000,)) for _ in range(4)]
+    for t in threads: t.start()
+    for t in threads: t.join()
+    print(f"Threads: {time.perf_counter() - start:.2f}s")  # one at a time
 
-# Multiprocessing: FASTER (each process has its own GIL)
-start = time.perf_counter()
-processes = [Process(target=cpu_heavy, args=(5_000_000,)) for _ in range(4)]
-for p in processes: p.start()
-for p in processes: p.join()
-print(f"Processes: {time.perf_counter() - start:.2f}s")  # ~1s (parallel!)
+    # Multiprocessing: FASTER (each process has its own GIL)
+    start = time.perf_counter()
+    processes = [Process(target=cpu_heavy, args=(5_000_000,)) for _ in range(4)]
+    for p in processes: p.start()
+    for p in processes: p.join()
+    print(f"Processes: {time.perf_counter() - start:.2f}s")  # in parallel, so less time
 ```
 
 ### 12.3 `__slots__` (Memory Optimization)
@@ -5182,8 +5178,8 @@ class SlottedPoint:
 # Memory comparison (for millions of instances, this matters):
 regular = RegularPoint(1, 2)
 slotted = SlottedPoint(1, 2)
-print(sys.getsizeof(regular.__dict__))  # ~104 bytes per instance
-# slotted has no __dict__ - saves ~50% memory
+print(sys.getsizeof(regular.__dict__))  # Size in bytes (depends on the Python version)
+print(hasattr(slotted, "__dict__"))     # False - no __dict__, so it uses less memory
 
 # Tradeoff: can't add new attributes
 # slotted.z = 3  # AttributeError!
@@ -5261,10 +5257,11 @@ def cpu_task(n):
     """CPU-intensive calculation."""
     return sum(i * i for i in range(n))
 
-# Parallel processing
-with Pool(processes=4) as pool:
-    results = pool.map(cpu_task, [10**6, 10**6, 10**6, 10**6])
-    print(f"Total: {sum(results)}")
+# Parallel processing (the guard stops each new process from starting its own pool)
+if __name__ == "__main__":
+    with Pool(processes=4) as pool:
+        results = pool.map(cpu_task, [10**6, 10**6, 10**6, 10**6])
+        print(f"Total: {sum(results)}")
 ```
 
 ### 13.3 asyncio (Modern Async I/O)
@@ -5577,7 +5574,7 @@ print(df.groupby("city")["salary"].mean())
 summary = df.groupby("department").agg(
     avg_salary=("salary", "mean"),
     max_salary=("salary", "max"),
-    headcount=("name", "count"),
+    headcount=("employee_name", "count"),  # "name" was renamed above
     avg_age=("age", "mean")
 ).round(0)
 print(summary)
@@ -5611,8 +5608,8 @@ print(df_dirty.isnull().sum().sum())  # Total missing
 df_clean = df_dirty.dropna()                    # Remove rows with ANY NaN
 df_clean = df_dirty.dropna(subset=["name"])     # Remove only if name is NaN
 df_filled = df_dirty.fillna({"age": df_dirty["age"].median(), "salary": 0})
-df_interpolated = df_dirty.interpolate()        # Fill with interpolated values
-df_forward = df_dirty.fillna(method="ffill")    # Forward fill
+df_interpolated = df_dirty[["age", "salary"]].interpolate()  # Number columns only
+df_forward = df_dirty.ffill()                   # Forward fill
 ```
 
 **Merging DataFrames (like SQL JOINs):**
@@ -5756,7 +5753,7 @@ model.fit(X_train_scaled, y_train)
 
 # Step 5: Evaluate
 predictions = model.predict(X_test_scaled)
-rmse = mean_squared_error(y_test, predictions, squared=False)
+rmse = mean_squared_error(y_test, predictions) ** 0.5  # Square root of the MSE
 print(f"RMSE: ${rmse:,.0f}")
 print(f"R² score: {model.score(X_test_scaled, y_test):.3f}")
 ```
@@ -6517,8 +6514,7 @@ def two_sum_sorted(nums, target):
             right -= 1
     return []
 
-print(two_sum_sorted([1, 3, 5, 7, 11], 12))  # [1, 4] (3 + 11 = 14? No, 1+11=12)
-# Actually: [0, 4] -> 1 + 11 = 12
+print(two_sum_sorted([1, 3, 5, 7, 11], 12))  # [0, 4] (1 + 11 = 12)
 ```
 
 **Hash Map pattern - O(1) lookups:**
@@ -6556,7 +6552,7 @@ def max_subarray_sum(arr, k):
 
     return max_sum
 
-print(max_subarray_sum([1, 4, 2, 10, 23, 3, 1, 0, 20], 4))  # 39 (2+10+23+3... no, 10+23+3+1=37? Let me check: [2,10,23,3]=38)
+print(max_subarray_sum([1, 4, 2, 10, 23, 3, 1, 0, 20], 4))  # 39 (4 + 2 + 10 + 23)
 ```
 
 **Memoization / Dynamic Programming:**
@@ -6710,7 +6706,7 @@ These are commonly asked Python interview questions with detailed answers and co
 | Mutable? | Yes | No | Yes |
 | Ordered? | Yes | Yes | No |
 | Duplicates? | Yes | Yes | No |
-| Hashable? | No | Yes | No |
+| Hashable? | No | Yes, if all its items are | No |
 | Lookup speed | O(n) | O(n) | O(1) |
 
 ```python
@@ -6762,8 +6758,9 @@ The **Global Interpreter Lock (GIL)** is a mutex in CPython that allows only one
 ```python
 # CPU-bound: use multiprocessing
 from multiprocessing import Pool
-with Pool(4) as p:
-    results = p.map(heavy_computation, data)
+if __name__ == "__main__":  # Needed: a new process may import this file again
+    with Pool(4) as p:
+        results = p.map(heavy_computation, data)
 
 # I/O-bound: use threading or asyncio
 from concurrent.futures import ThreadPoolExecutor
@@ -6868,7 +6865,7 @@ print(a == b)   # True  (same VALUE)
 print(a is b)   # False (different OBJECTS in memory)
 print(a is c)   # True  (same OBJECT - c points to a)
 
-# Rule: use 'is' ONLY for None, True, False
+# Rule: use 'is' for None. For True/False, write 'if flag:' or 'if not flag:'
 if result is None:     # Correct
     pass
 if result == None:     # Works but not Pythonic
@@ -6907,20 +6904,21 @@ df = pd.DataFrame({
 print(df.isnull().sum())       # Count missing per column
 print(df.isnull().any())       # Which columns have missing?
 
+# Each call below returns a NEW object, so assign the result to keep it
 # Strategy 1: Remove rows
 df.dropna()                     # Remove rows with ANY NaN
 df.dropna(subset=["name"])      # Remove only if name is NaN
 
 # Strategy 2: Fill with values
-df.fillna(0)                    # Fill all with 0
-df["age"].fillna(df["age"].median(), inplace=True)  # Fill with median
+df.fillna({"name": "Unknown", "salary": 0})  # A fill value per column
+df["age"] = df["age"].fillna(df["age"].median())  # Fill with median
 
 # Strategy 3: Interpolate (for time series)
 df["salary"].interpolate()
 
 # Strategy 4: Forward/backward fill
-df.fillna(method="ffill")       # Use previous row's value
-df.fillna(method="bfill")       # Use next row's value
+df.ffill()                      # Use previous row's value
+df.bfill()                      # Use next row's value
 ```
 
 ### Q11: What is MRO (Method Resolution Order)?
@@ -7048,13 +7046,13 @@ m1 = Money(10.50)
 m2 = Money(5.25)
 print(m1 + m2)       # $15.75 USD  (uses __add__)
 print(m1 == m2)       # False       (uses __eq__)
-print(m1 > m2)        # True        (uses __lt__ via @total_ordering)
+print(m1 > m2)        # True        (Python swaps it to m2 < m1 and uses __lt__)
 print(repr(m1))       # Money(10.5, 'USD')
 ```
 
 ---
 
-## Appendix A: Quick Reference
+## Appendix A: Quick Reference / Cheatsheet
 
 ### Common One-Liners
 

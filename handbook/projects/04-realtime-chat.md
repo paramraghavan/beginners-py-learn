@@ -95,11 +95,14 @@ By completing this project, you'll learn:
 ```python
 # models.py
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean, Text
-from sqlalchemy.orm import relationship
-from sqlalchemy.ext.declarative import declarative_base
-from datetime import datetime
+from sqlalchemy.orm import declarative_base, relationship
+from datetime import datetime, timezone
 
 Base = declarative_base()
+
+def utc_now():
+    """The current time, with its UTC zone attached."""
+    return datetime.now(timezone.utc)
 
 class User(Base):
     __tablename__ = "users"
@@ -108,7 +111,7 @@ class User(Base):
     username = Column(String(50), unique=True, nullable=False)
     email = Column(String(100), unique=True, nullable=False)
     hashed_password = Column(String, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
     rooms = relationship("ChatRoom", secondary="room_members", back_populates="members")
     messages = relationship("Message", back_populates="author")
@@ -120,7 +123,7 @@ class ChatRoom(Base):
     name = Column(String(100), nullable=False)
     description = Column(Text, nullable=True)
     creator_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
     is_private = Column(Boolean, default=False)
 
     creator = relationship("User")
@@ -132,7 +135,7 @@ class RoomMember(Base):
 
     room_id = Column(Integer, ForeignKey("chat_rooms.id"), primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
-    joined_at = Column(DateTime, default=datetime.utcnow)
+    joined_at = Column(DateTime(timezone=True), default=utc_now)
 
 class Message(Base):
     __tablename__ = "messages"
@@ -141,7 +144,7 @@ class Message(Base):
     room_id = Column(Integer, ForeignKey("chat_rooms.id"), nullable=False)
     author_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     content = Column(Text, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
     room = relationship("ChatRoom", back_populates="messages")
     author = relationship("User", back_populates="messages")
@@ -228,7 +231,7 @@ class ConnectionManager:
 # main.py
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime
+from datetime import datetime, timezone
 import jwt
 
 app = FastAPI(title="Chat API")
@@ -347,9 +350,9 @@ async def websocket_endpoint(
                 {
                     "type": "message",
                     "user_id": user_id,
-                    "username": db.query(User).get(user_id).username,
+                    "username": db.get(User, user_id).username,
                     "content": message_data.get("content"),
-                    "timestamp": datetime.utcnow().isoformat()
+                    "timestamp": datetime.now(timezone.utc).isoformat()
                 }
             )
 

@@ -4,6 +4,8 @@ This is your comprehensive guide to learning Python—from complete beginner to 
 
 ## 🎯 Quick Start
 
+**[Start here](START_HERE.md)**: all sections, with three routes: learn Python, look something up, or prepare for an interview.
+
 **New to Python?** Start here:
 1. Read [Chapter 1: Setting Up](python-study-guide.md#chapter-1-setting-up-your-sandbox) to get Python running
 2. Follow the [Quick Start Guide](PYTHON_HANDBOOK.md#quick-start-guide) (12 weeks, beginner-friendly)
@@ -18,7 +20,10 @@ This is your comprehensive guide to learning Python—from complete beginner to 
 - **[Interview Prep ⭐](interview-prep-supplement.md)** - 50 problems, system design, behavioral
 - **[Quick Reference ⭐](quick-reference-cards.md)** - One-page cheatsheets
 - **[Object-Oriented Programming ⭐](python_oop.md)** - Classes, inheritance, dunder methods, dataclasses, SOLID
-- **[Design Patterns ⭐](python_design_patterns.md)** - 20 common patterns, written the Pythonic way
+- **[Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html)** - Parts 1 and 2 for beginners, with quick lookup and interview questions (web page)
+- **[Starter Project](projects/starter-project/README.md)** - Working code to copy and customize, with logging, error handling and tests
+- **[Strings, Regex and Dates](python_strings_regex_dates.md)** - Clean, check, search and convert text and dates
+- **[Design Patterns ⭐](python_design_patterns.md)** - 25 common patterns, written the Pythonic way
 - **[Patterns in the Standard Library ⭐](python_stdlib_patterns.md)** - functools, contextlib, itertools, abc, dataclasses, with from-scratch versions
 
 ## 📖 Main Resources
@@ -133,7 +138,8 @@ handbook/
 ├── 📘 Core Resources
 ├── 10_python_features_you_should_be_using.md
 ├── python_oop.md (Object-oriented programming in Python 3)
-├── python_design_patterns.md (20 common design patterns)
+├── python_strings_regex_dates.md (Text, regular expressions and dates)
+├── python_design_patterns.md (25 common design patterns)
 ├── python_stdlib_patterns.md (Patterns built into the standard library)
 ├── python_threading_locks_guide.md
 ├── excel_primer.md

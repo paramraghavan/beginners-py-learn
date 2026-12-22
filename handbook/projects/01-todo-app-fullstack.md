@@ -104,7 +104,7 @@ Deployment:
 ```python
 # main.py
 from fastapi import FastAPI, Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthCredentials
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -118,11 +118,15 @@ SessionLocal = sessionmaker(bind=engine)
 
 # User model
 from sqlalchemy import Column, Integer, String, DateTime
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 import bcrypt
-from datetime import datetime
+from datetime import datetime, timezone
 
 Base = declarative_base()
+
+def utc_now():
+    """The current time, with its UTC zone attached."""
+    return datetime.now(timezone.utc)
 
 class User(Base):
     __tablename__ = "users"
@@ -130,7 +134,7 @@ class User(Base):
     id = Column(Integer, primary_key=True)
     email = Column(String, unique=True, nullable=False)
     hashed_password = Column(String, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
 # Pydantic models
 from pydantic import BaseModel, EmailStr
@@ -143,8 +147,7 @@ class UserResponse(BaseModel):
     id: int
     email: str
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 # Authentication logic
 from datetime import timedelta
@@ -160,7 +163,7 @@ def verify_password(password: str, hashed: str) -> bool:
     return bcrypt.checkpw(password.encode(), hashed.encode())
 
 def create_access_token(user_id: int) -> str:
-    payload = {"user_id": user_id, "exp": datetime.utcnow() + timedelta(days=7)}
+    payload = {"user_id": user_id, "exp": datetime.now(timezone.utc) + timedelta(days=7)}
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 # Endpoints
@@ -254,9 +257,9 @@ class Todo(Base):
     title = Column(String(255), nullable=False)
     description = Column(String, nullable=True)
     completed = Column(Boolean, default=False)
-    due_date = Column(DateTime, nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    due_date = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
     user = relationship("User", backref="todos")
 
@@ -280,11 +283,10 @@ class TodoResponse(BaseModel):
     due_date: Optional[datetime]
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}
 
 # endpoints.py
-def get_current_user(token: HTTPAuthCredentials = Depends(security), db = Depends(get_db)):
+def get_current_user(token: HTTPAuthorizationCredentials = Depends(security), db = Depends(get_db)):
     try:
         payload = jwt.decode(token.credentials, SECRET_KEY, algorithms=[ALGORITHM])
         user_id = payload.get("user_id")
@@ -300,7 +302,7 @@ def get_current_user(token: HTTPAuthCredentials = Depends(security), db = Depend
 
 @app.post("/todos", response_model=TodoResponse)
 def create_todo(todo: TodoCreate, user = Depends(get_current_user), db = Depends(get_db)):
-    db_todo = Todo(**todo.dict(), user_id=user.id)
+    db_todo = Todo(**todo.model_dump(), user_id=user.id)
     db.add(db_todo)
     db.commit()
     db.refresh(db_todo)

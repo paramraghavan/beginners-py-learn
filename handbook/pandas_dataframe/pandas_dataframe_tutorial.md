@@ -493,7 +493,7 @@ df['cost'].fillna(df['cost'].median())
 df.fillna({'cost': df['cost'].median(), 'gpu_hours': 0})
 
 # Forward-fill (use previous row's value) — useful for time series
-df['cost'].fillna(method='ffill')
+df['cost'].ffill()
 ```
 
 ### Check before and after

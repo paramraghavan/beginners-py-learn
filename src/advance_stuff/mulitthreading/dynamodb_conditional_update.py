@@ -5,9 +5,9 @@ from datetime import datetime
 from botocore.exceptions import ClientError
 from boto3.dynamodb.conditions import Attr, AttributeNotExists
 
-datasource = 'flight-19096'
+datasource = 'sample-source'
 partition_key = '20200428'
-table_name = 'ygpp-devl-ingestion-notification'
+table_name = 'example-file-events'
 
 def get_boto3_resource(service='s3'):
     session = boto3.session.Session()

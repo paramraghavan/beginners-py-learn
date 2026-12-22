@@ -379,7 +379,7 @@ async def custom_headers():
 ```python
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import jwt
 
 SECRET_KEY = "your-secret-key"
@@ -391,9 +391,9 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 def create_access_token(data: dict, expires_delta: timedelta = None):
     to_encode = data.copy()
     if expires_delta:
-        expire = datetime.utcnow() + expires_delta
+        expire = datetime.now(timezone.utc) + expires_delta
     else:
-        expire = datetime.utcnow() + timedelta(minutes=15)
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
@@ -433,8 +433,7 @@ async def read_users_me(current_user: str = Depends(get_current_user)):
 
 ```python
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
 DATABASE_URL = "postgresql://user:pass@localhost/dbname"
 
@@ -666,17 +665,20 @@ from pydantic import BaseModel
 
 class Item(BaseModel):
     name: str
-    description: str = None
+    description: str | None = None
     price: float
-    tax: float = None
+    tax: float | None = None
 
-    class Config:
-        example = {
-            "name": "Product",
-            "description": "A product",
-            "price": 9.99,
-            "tax": 0.99
+    model_config = {
+        "json_schema_extra": {
+            "example": {
+                "name": "Product",
+                "description": "A product",
+                "price": 9.99,
+                "tax": 0.99
+            }
         }
+    }
 
 @app.post("/items")
 def create_item(item: Item):
@@ -751,18 +753,17 @@ app = FastAPI()
 
 class TodoCreate(BaseModel):
     title: str
-    description: str = None
+    description: str | None = None
     completed: bool = False
 
 class Todo(BaseModel):
     id: int
     title: str
-    description: str = None
+    description: str | None = None
     completed: bool
     created_at: datetime
 
-    class Config:
-        from_attributes = True
+    model_config = {"from_attributes": True}  # Read values from database objects
 
 @app.get("/todos", response_model=List[Todo])
 def list_todos(db: Session = Depends(get_db)):
@@ -770,7 +771,7 @@ def list_todos(db: Session = Depends(get_db)):
 
 @app.post("/todos", response_model=Todo)
 def create_todo(todo: TodoCreate, db: Session = Depends(get_db)):
-    db_todo = TodoModel(**todo.dict())
+    db_todo = TodoModel(**todo.model_dump())
     db.add(db_todo)
     db.commit()
     db.refresh(db_todo)
@@ -781,7 +782,7 @@ def update_todo(todo_id: int, todo: TodoCreate, db: Session = Depends(get_db)):
     db_todo = db.query(TodoModel).filter(TodoModel.id == todo_id).first()
     if not db_todo:
         raise HTTPException(status_code=404)
-    for key, value in todo.dict().items():
+    for key, value in todo.model_dump().items():
         setattr(db_todo, key, value)
     db.commit()
     return db_todo

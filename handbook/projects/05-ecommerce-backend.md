@@ -114,12 +114,15 @@ By completing this project, you'll learn:
 ```python
 # models.py
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Boolean, Enum, Text
-from sqlalchemy.orm import relationship
-from sqlalchemy.ext.declarative import declarative_base
-from datetime import datetime
+from sqlalchemy.orm import declarative_base, relationship
+from datetime import datetime, timezone
 import enum
 
 Base = declarative_base()
+
+def utc_now():
+    """The current time, with its UTC zone attached."""
+    return datetime.now(timezone.utc)
 
 class User(Base):
     __tablename__ = "users"
@@ -131,8 +134,8 @@ class User(Base):
     first_name = Column(String(50))
     last_name = Column(String(50))
     phone = Column(String(20))
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
     addresses = relationship("Address", back_populates="user", cascade="all, delete-orphan")
     cart_items = relationship("CartItem", back_populates="user", cascade="all, delete-orphan")
@@ -175,8 +178,8 @@ class Product(Base):
     stock_quantity = Column(Integer, default=0)
     category_id = Column(Integer, ForeignKey("categories.id"))
     is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
     category = relationship("Category", back_populates="products")
     cart_items = relationship("CartItem", back_populates="product")
@@ -191,7 +194,7 @@ class CartItem(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
     quantity = Column(Integer, nullable=False, default=1)
-    added_at = Column(DateTime, default=datetime.utcnow)
+    added_at = Column(DateTime(timezone=True), default=utc_now)
 
     user = relationship("User", back_populates="cart_items")
     product = relationship("Product", back_populates="cart_items")
@@ -217,8 +220,8 @@ class Order(Base):
     shipping_address_id = Column(Integer, ForeignKey("addresses.id"))
     payment_status = Column(String(20))  # paid, pending, failed
     stripe_payment_id = Column(String(100))
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
     user = relationship("User", back_populates="orders")
     items = relationship("OrderItem", back_populates="order", cascade="all, delete-orphan")
@@ -245,7 +248,7 @@ class Review(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     rating = Column(Integer, nullable=False)  # 1-5
     comment = Column(Text)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=utc_now)
 
     product = relationship("Product", back_populates="reviews")
 
@@ -546,7 +549,7 @@ def checkout(
     order = OrderService.create_order(user_id, shipping_address_id, db)
 
     # Create payment intent
-    user = db.query(User).get(user_id)
+    user = db.get(User, user_id)
     intent = PaymentService.create_payment_intent(
         order.id,
         order.total,
@@ -639,7 +642,7 @@ app = Celery(
 def send_order_confirmation(order_id: int):
     """Send order confirmation email"""
     db = SessionLocal()
-    order = db.query(Order).get(order_id)
+    order = db.get(Order, order_id)
 
     email_body = f"""
     Thank you for your order!
@@ -665,7 +668,7 @@ def send_order_confirmation(order_id: int):
 def update_order_status(order_id: int, new_status: str):
     """Update order status and notify user"""
     db = SessionLocal()
-    order = db.query(Order).get(order_id)
+    order = db.get(Order, order_id)
     order.status = new_status
     db.commit()
 
@@ -680,7 +683,7 @@ def update_order_status(order_id: int, new_status: str):
 def process_inventory_restock(product_id: int, quantity: int):
     """Update inventory and notify if low stock"""
     db = SessionLocal()
-    product = db.query(Product).get(product_id)
+    product = db.get(Product, product_id)
     product.stock_quantity += quantity
     db.commit()
 
@@ -724,13 +727,13 @@ def send_email(to: str, subject: str, body: str):
 # admin_endpoints.py
 from fastapi import APIRouter, Depends
 from sqlalchemy import func
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
 # Admin authorization
 def get_admin(user_id: int = Depends(get_current_user), db: Session = Depends(get_db)):
-    user = db.query(User).get(user_id)
+    user = db.get(User, user_id)
     if not user.is_admin:  # Add is_admin to User model
         raise HTTPException(status_code=403, detail="Unauthorized")
     return user
@@ -766,7 +769,7 @@ def update_order_status(
     db: Session = Depends(get_db)
 ):
     """Update order status"""
-    order = db.query(Order).get(order_id)
+    order = db.get(Order, order_id)
     if not order:
         raise HTTPException(status_code=404)
 
@@ -785,7 +788,7 @@ def get_sales_analytics(
     db: Session = Depends(get_db)
 ):
     """Get sales analytics"""
-    start_date = datetime.utcnow() - timedelta(days=days)
+    start_date = datetime.now(timezone.utc) - timedelta(days=days)
 
     # Total revenue
     total_revenue = db.query(func.sum(Order.total)).filter(

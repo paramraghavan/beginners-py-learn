@@ -10,6 +10,12 @@ This directory contains 5 production-ready capstone projects that integrate know
 
 ---
 
+## Start Here: a Project You Can Run Now
+
+The five projects below are detailed plans. If you want working code to copy and change, use the **[Starter Project](starter-project/README.md)**. It has logging, error handling, settings, retries and tests already in place, plus three sample jobs. It needs only Python 3.11 or later.
+
+---
+
 ## Project Summary
 
 | # | Project | Duration | Difficulty | Best For | Tech Stack |

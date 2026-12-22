@@ -38,6 +38,13 @@ Most design-pattern books were written for Java and C++. In those languages, fun
 | 18 | [Dependency Injection](#18-dependency-injection) | Pass dependencies in instead of creating them inside |
 | 19 | [Single Dispatch](#19-single-dispatch) | Choose a function implementation based on argument type |
 | 20 | [Null Object](#20-null-object) | Replace `if x is not None` checks with a do-nothing object |
+| 21 | [Interface](#21-interface) | Agree on the methods an object must have |
+| 22 | [Producer-Consumer](#22-producer-consumer) | One thread creates work, another does it |
+| 23 | [Multiple Producers and Consumers](#23-multiple-producers-and-consumers) | Many threads share one queue safely |
+| 24 | [Threads and Thread Pool](#24-threads-and-thread-pool) | Run many waiting tasks at the same time |
+| 25 | [Object Pool](#25-object-pool) | Reuse a few expensive objects, such as connections |
+
+**Short on time?** Start with these twelve, which come up most often: [Factory](#1-factory), [Singleton](#4-singleton), [Decorator](#5-decorator), [Adapter](#6-adapter), [Facade](#7-facade), [Proxy](#8-proxy--lazy-loading), [Observer](#12-observer), [Interface](#21-interface), [Producer-Consumer](#22-producer-consumer), [Multiple Producers and Consumers](#23-multiple-producers-and-consumers), [Thread Pool](#24-threads-and-thread-pool) and [Object Pool](#25-object-pool).
 
 ---
 
@@ -284,6 +291,8 @@ Creating the connection pool (expensive!)
 Same object: True
 ```
 
+**Watch out with threads:** `@cache` doesn't lock while the function runs. If two threads make the first call at the same moment, both can create an object. Call `get_pool()` once at startup, before you start any threads.
+
 **Why Singletons are often a mistake:** they are global state in disguise. Any code can change them, tests interfere with each other, and dependencies become hidden. Prefer creating one instance at startup and **passing it in** where needed (see [Dependency Injection](#18-dependency-injection)).
 **Avoid:** the metaclass or `__new__`-overriding Singleton recipes you will find online. They are clever, and harder to read and test than a module-level object.
 
@@ -499,7 +508,59 @@ Total: 17
 Max: 8
 ```
 
-A **proxy** can also control access, for example checking permissions or logging every call before forwarding it to the real object. The idea is always the same: an object that stands in front of another one and decides when and how to forward work.
+A **proxy** can also control access. It has the same methods as the real object, so callers don't notice the difference. This one checks permission first, then forwards the call:
+
+```python
+class Documents:
+    def read(self, name: str) -> str:
+        return f"contents of {name}"
+
+    def delete(self, name: str) -> str:
+        return f"{name} deleted"
+
+
+class DocumentsProxy:
+    """Same methods as Documents, but only admins can delete."""
+
+    def __init__(self, real: Documents, role: str):
+        self._real = real
+        self._role = role
+
+    def read(self, name: str) -> str:
+        return self._real.read(name)
+
+    def delete(self, name: str) -> str:
+        if self._role != "admin":
+            raise PermissionError(f"{self._role} can't delete {name}")
+        return self._real.delete(name)
+
+
+docs = DocumentsProxy(Documents(), role="student")
+print(docs.read("notes.txt"))
+try:
+    docs.delete("notes.txt")
+except PermissionError as error:
+    print("Blocked:", error)
+
+print(DocumentsProxy(Documents(), role="admin").delete("notes.txt"))
+```
+
+Output:
+
+```text
+contents of notes.txt
+Blocked: student can't delete notes.txt
+notes.txt deleted
+```
+
+**Proxy, Adapter, Decorator or Facade?** All four put one object in front of another:
+
+| Pattern | What it changes |
+|---|---|
+| Proxy | Same methods; controls **whether or when** the real object is used |
+| Adapter | **Different** method names or arguments, so two pieces of code fit together |
+| Decorator | Same methods; **adds** behavior such as logging or retries |
+| Facade | **Fewer, simpler** methods in front of several objects |
 
 **Use it when:** something is expensive and not always needed.
 **Watch out:** `cached_property` doesn't refresh. If the underlying data can change, you need explicit invalidation (`del report.data`) or a different design.
@@ -1204,6 +1265,382 @@ INFO: importing 2 rows
 
 ---
 
+# Interfaces
+
+## 21. Interface
+
+**Problem:** your code should work with any payment method, storage or notifier, as long as it has the right methods.
+
+**Solution:** an **interface** is a list of methods that a class promises to have. Python has no `interface` keyword. You use an abstract base class (`ABC`) or a `Protocol`.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class PaymentMethod(ABC):            # the interface
+    @abstractmethod
+    def pay(self, amount: float) -> str: ...
+
+
+class Card(PaymentMethod):
+    def pay(self, amount: float) -> str:
+        return f"paid ${amount:.2f} by card"
+
+
+class GiftVoucher(PaymentMethod):
+    def pay(self, amount: float) -> str:
+        return f"paid ${amount:.2f} with a voucher"
+
+
+class Cash(PaymentMethod):           # forgot to write pay()
+    pass
+
+
+def checkout(method: PaymentMethod, amount: float) -> None:
+    print(method.pay(amount))        # doesn't care which class it gets
+
+
+checkout(Card(), 25)
+checkout(GiftVoucher(), 10)
+
+try:
+    Cash()
+except TypeError:
+    print("Cash can't be created: pay() is missing")
+```
+
+Output:
+
+```text
+paid $25.00 by card
+paid $10.00 with a voucher
+Cash can't be created: pay() is missing
+```
+
+| Use | When |
+|---|---|
+| `ABC` | You own the classes, and want an error as soon as a method is missing |
+| `Protocol` | The classes come from elsewhere and can't inherit from yours. A type checker such as mypy checks the methods. |
+
+**Use it when:** you have, or expect, two or more classes that do the same job.
+**Avoid it when:** there's only one class. Add the interface when the second one arrives.
+**More detail:** [Abstract Base Classes and Protocols](python_oop.md#10-abstract-base-classes-and-protocols), and eight larger examples in [oops-implementation](../quick101/oops-implementation/).
+
+---
+
+# Concurrency Patterns
+
+Concurrency patterns are about **doing several things at once** without losing or mixing up work.
+
+## 22. Producer-Consumer
+
+**Problem:** one part of a program creates work faster (or slower) than another part can handle it. Think of a kitchen: the waiter adds orders, and the cook takes them in turn.
+
+**Pythonic solution:** put a `queue.Queue` between them. It's safe to share between threads, so you don't need your own lock.
+
+```python
+import queue
+import threading
+
+STOP = object()                      # a special item that means "no more work"
+orders = queue.Queue(maxsize=2)      # at most 2 orders can wait
+served = []
+
+
+def waiter() -> None:                # producer
+    for dish in ["soup", "pasta", "salad", "cake"]:
+        orders.put(dish)             # waits here if the queue is full
+    orders.put(STOP)
+
+
+def cook() -> None:                  # consumer
+    while True:
+        dish = orders.get()          # waits here if the queue is empty
+        if dish is STOP:
+            break
+        served.append(f"cooked {dish}")
+
+
+threads = [threading.Thread(target=waiter), threading.Thread(target=cook)]
+for thread in threads:
+    thread.start()
+for thread in threads:
+    thread.join()                    # wait for both to finish
+
+print(served)
+```
+
+Output:
+
+```text
+['cooked soup', 'cooked pasta', 'cooked salad', 'cooked cake']
+```
+
+**How it works:**
+
+- `put()` adds an item and `get()` takes the oldest one. First in, first out.
+- `maxsize` slows down a fast producer. Without it, waiting work can fill the memory.
+- `STOP` tells the consumer to finish. Without it, `get()` waits forever and the program never ends.
+
+**Use it when:** reading and processing run at different speeds: reading files, downloading pages, saving log messages.
+
+## 23. Multiple Producers and Consumers
+
+**Problem:** one consumer is too slow, or work arrives from several places.
+
+**Solution:** the same queue, with more threads. The new question is **when to stop**: only after *every* producer has finished, and then once *for each* consumer.
+
+```python
+import queue
+import threading
+
+STOP = object()
+PRODUCERS, CONSUMERS = 2, 3
+
+tasks = queue.Queue(maxsize=5)
+results = queue.Queue()              # also a Queue, so many threads can add to it
+
+
+def producer(name: str) -> None:
+    for number in range(1, 5):
+        tasks.put((name, number))
+
+
+def consumer() -> None:
+    while True:
+        task = tasks.get()
+        if task is STOP:
+            break
+        name, number = task
+        try:
+            results.put((name, number, number * number))
+        except Exception as error:   # one bad task must not stop this consumer
+            results.put((name, number, error))
+
+
+producers = [threading.Thread(target=producer, args=(f"P{i}",)) for i in range(PRODUCERS)]
+consumers = [threading.Thread(target=consumer) for _ in range(CONSUMERS)]
+
+for thread in producers + consumers:
+    thread.start()
+
+for thread in producers:             # 1. wait until all the work has been added
+    thread.join()
+for _ in consumers:                  # 2. send one STOP for each consumer
+    tasks.put(STOP)
+for thread in consumers:             # 3. wait until all the work is done
+    thread.join()
+
+done = sorted(results.get() for _ in range(results.qsize()))
+print(len(done), "tasks done")
+print(done[:4])
+```
+
+Output:
+
+```text
+8 tasks done
+[('P0', 1, 1), ('P0', 2, 4), ('P0', 3, 9), ('P0', 4, 16)]
+```
+
+**Watch out:**
+
+- **Order isn't kept.** With several consumers, tasks finish in any order. Give each task a number and sort at the end, as above.
+- **Send one `STOP` per consumer.** Each consumer takes only one, so with too few the program never ends.
+- **Send `STOP` after the producers finish.** Otherwise work added later is never done.
+- **Python 3.13 or later:** you can call `tasks.shutdown()` instead of sending `STOP`. When the queue is empty, `get()` then raises `queue.ShutDown`.
+
+**Use processes instead of threads** when the work is heavy calculation. Replace `queue.Queue` with `multiprocessing.Queue`, and use a simple stop value such as `None`, because `STOP is STOP` isn't true in another process.
+
+**More examples:** [Python Threading & Locks Guide](python_threading_locks_guide.md).
+
+## 24. Threads and Thread Pool
+
+**Problem:** a program spends most of its time waiting, for example for 100 web pages. Doing them one by one is slow, but starting 100 threads by hand is wasteful and hard to manage.
+
+**First, plain threads.** You start each one, and `join()` waits for it:
+
+```python
+import threading
+
+
+def greet(name: str) -> None:
+    messages.append(f"hello {name}")
+
+
+messages = []
+threads = [threading.Thread(target=greet, args=(name,)) for name in ("Ana", "Raj")]
+for thread in threads:
+    thread.start()
+for thread in threads:
+    thread.join()
+
+print(sorted(messages))
+```
+
+Output:
+
+```text
+['hello Ana', 'hello Raj']
+```
+
+**Pythonic solution: a thread pool.** `ThreadPoolExecutor` keeps a few threads and gives each one a new task when it's free. It also returns results and errors, which plain threads don't.
+
+```python
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+
+def download(page: int) -> str:
+    time.sleep(0.2)                  # pretend to wait for a website
+    if page == 3:
+        raise ConnectionError("page 3 is down")
+    return f"page {page}"
+
+
+start = time.perf_counter()
+pages, errors = [], []
+
+with ThreadPoolExecutor(max_workers=5) as pool:      # waits for all tasks at the end
+    futures = [pool.submit(download, page) for page in range(1, 6)]
+    for future in as_completed(futures):             # in the order they finish
+        try:
+            pages.append(future.result())            # raises the task's error here
+        except ConnectionError as error:
+            errors.append(str(error))
+
+print(sorted(pages))
+print("Errors:", errors)
+print("Faster than one by one (1.0 s):", time.perf_counter() - start < 0.8)
+```
+
+Output:
+
+```text
+['page 1', 'page 2', 'page 4', 'page 5']
+Errors: ['page 3 is down']
+Faster than one by one (1.0 s): True
+```
+
+**Which one to use?**
+
+| Work | Use | Why |
+|---|---|---|
+| Waiting: web pages, databases, files | `ThreadPoolExecutor` | Other threads run while one waits |
+| Heavy calculation | `ProcessPoolExecutor` | In standard Python, only one thread runs Python code at a time (the GIL) |
+| Thousands of network calls | `asyncio` | Tasks are lighter than threads, but the libraries must support `async` |
+| Results in the same order as the input | `pool.map(download, pages)` | `as_completed` returns them as they finish |
+
+**Watch out:**
+
+- **Check every result.** If you never call `future.result()`, errors stay hidden.
+- **Protect shared data.** `count += 1` from several threads can lose updates. Use `with lock:`, or let each task return its result.
+- **Processes need a guard.** Put the code that starts a `ProcessPoolExecutor` under `if __name__ == "__main__":`. Without it, the program fails on Windows and macOS, and on Linux from Python 3.14.
+
+## 25. Object Pool
+
+**Problem:** some objects are slow to create, such as database connections. Creating one for every request is slow, and sharing a single one between threads may not be safe.
+
+**Solution:** create a few at the start. Borrow one, use it, and give it back. A `queue.Queue` does the hard part: if all are in use, the next caller waits.
+
+```python
+import queue
+from contextlib import contextmanager
+from functools import cache
+
+
+class Connection:
+    created = 0
+
+    def __init__(self):
+        Connection.created += 1
+        self.name = f"connection-{Connection.created}"
+
+    def run(self, sql: str) -> str:
+        return f"{self.name} ran {sql}"
+
+
+class ConnectionPool:
+    def __init__(self, size: int):
+        self._free = queue.Queue()
+        for _ in range(size):
+            self._free.put(Connection())
+
+    @contextmanager
+    def borrow(self, timeout: float = 5):
+        connection = self._free.get(timeout=timeout)   # waits; raises queue.Empty if none is free in time
+        try:
+            yield connection
+        finally:
+            self._free.put(connection)                 # always give it back, even after an error
+
+
+@cache
+def get_pool() -> ConnectionPool:                      # one shared pool for the whole program
+    return ConnectionPool(size=2)
+
+
+for number in range(1, 5):
+    with get_pool().borrow() as connection:
+        print(connection.run(f"query {number}"))
+
+print("Connections created:", Connection.created)
+```
+
+Output:
+
+```text
+connection-1 ran query 1
+connection-2 ran query 2
+connection-1 ran query 3
+connection-2 ran query 4
+Connections created: 2
+```
+
+Four queries used only two connections.
+
+**Is `@cache` a pool?** Not by itself. It solves a related problem:
+
+| | `@cache` | Object pool |
+|---|---|---|
+| What it keeps | One **result** for each set of arguments | Several **objects** to lend out |
+| Who gets it | Everyone gets the **same** object | One borrower at a time |
+| Good for | Repeated calculations, one shared object | Connections, and other objects that only one thread should use at a time |
+
+Above, `@cache` makes sure there's **one pool**, and the pool lends out the **connections**. If you put `@cache` directly on a function that opens a connection, every thread gets the same connection.
+
+`@cache` on its own is ideal for repeated calculations:
+
+```python
+from functools import cache
+
+
+@cache
+def fibonacci(n: int) -> int:
+    return n if n < 2 else fibonacci(n - 1) + fibonacci(n - 2)
+
+
+print(fibonacci(80))                 # instant; without @cache this would take years
+print(fibonacci.cache_info())
+```
+
+Output:
+
+```text
+23416728348467685
+CacheInfo(hits=78, misses=81, maxsize=None, currsize=81)
+```
+
+**Watch out:**
+
+- `@cache` never removes anything. Use `@lru_cache(maxsize=1000)` when there can be many different arguments.
+- `@cache` arguments must be hashable: a tuple works, a list doesn't.
+- With threads, call `get_pool()` once before starting them (see [Singleton](#4-singleton)).
+
+**In real projects, use a ready-made pool.** SQLAlchemy and psycopg have one for connections, and `ThreadPoolExecutor` is a pool of threads. They also replace broken connections, which this small example doesn't.
+
+---
+
 # Choosing a Pattern
 
 | If you find yourself... | Try |
@@ -1226,6 +1663,11 @@ INFO: importing 2 rows
 | Unable to test a class without a real database or API | Dependency Injection |
 | Growing a long `isinstance` chain | `singledispatch` |
 | Writing `if self.x is not None` everywhere | Null Object |
+| Accepting several classes that do the same job | Interface (`ABC` or `Protocol`) |
+| Creating work and processing it at different speeds | Producer-Consumer (`queue.Queue`) |
+| Waiting for many web pages, files or queries one by one | Thread pool |
+| Opening a new connection for every request | Object pool |
+| Repeating the same slow calculation | `@cache` |
 
 ---
 
@@ -1262,6 +1704,10 @@ INFO: importing 2 rows
 | Dependency Injection | constructor arguments + `Protocol` |
 | Single Dispatch | `functools.singledispatch` |
 | Null Object | do-nothing class as the default |
+| Interface | `abc.ABC` + `@abstractmethod`, or `typing.Protocol` |
+| Producer-Consumer | `queue.Queue` + `threading.Thread`, one stop item per consumer |
+| Thread Pool | `concurrent.futures.ThreadPoolExecutor` |
+| Object Pool | `queue.Queue` of ready objects + `@contextmanager` |
 
 ## Further Reading
 
