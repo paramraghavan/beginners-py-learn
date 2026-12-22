@@ -36,8 +36,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 
 **Resources:**
 - [Python Study Guide - Chapter 1](../python-study-guide.md#chapter-1-setting-up-your-sandbox)
-- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-fundamentals)
-- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#1-python-syntax-essentials)
+- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-basics)
+- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#python-syntax-essentials)
 
 **Daily Practice (1-2 hours):**
 - Day 1-2: Anaconda setup, conda environments, Jupyter basics
@@ -58,7 +58,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 
 **Resources:**
 - [Python Study Guide - Chapter 3: Data Structures](../python-study-guide.md#chapter-3-data-structures)
-- [Quick Reference Cards - Data Structures](../quick-reference-cards.md#2-common-data-structures-operations)
+- [Quick Reference Cards - Data Structures](../quick-reference-cards.md#data-structures-operations)
 
 **Daily Practice (2 hours):**
 - Day 1-2: NumPy arrays, creation, indexing, slicing
@@ -101,7 +101,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 - Identify patterns and relationships
 
 **Resources:**
-- [Quick Reference Cards - File I/O](../quick-reference-cards.md#6-file-io-patterns)
+- [Quick Reference Cards - File I/O](../quick-reference-cards.md#file-io-patterns)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Matplotlib and seaborn basics
@@ -176,7 +176,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 **Resources:**
 - [ML Workflow Guide - Model Selection](../ml-workflow-guide.md#model-selection)
 - [ML Workflow Guide - Training](../ml-workflow-guide.md#model-training)
-- [ML Workflow Guide - Evaluation](../ml-workflow-guide.md#evaluation)
+- [ML Workflow Guide - Evaluation](../ml-workflow-guide.md#model-evaluation)
 - Scikit-learn documentation
 
 **Daily Practice (2-3 hours):**
@@ -295,7 +295,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 
 **Resources:**
 - [ML Workflow Guide - Model Serialization](../ml-workflow-guide.md#model-serialization)
-- [ML Workflow Guide - Serving Models](../ml-workflow-guide.md#serving-models)
+- [ML Workflow Guide - Serving Models](../ml-workflow-guide.md#model-serving)
 - [Web Development Guide - FastAPI Integration](../web-development-guide.md#database-integration)
 
 **Daily Practice (2-3 hours):**
@@ -327,7 +327,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 
 **Resources:**
 - Kaggle datasets or industry datasets
-- [ML Workflow Guide - Project Structure](../ml-workflow-guide.md#ml-project-structure)
+- [ML Workflow Guide - Project Structure](../ml-workflow-guide.md#project-structure)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Exploratory data analysis (2-3 hours)
@@ -364,7 +364,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data sci
 - Create production documentation
 
 **Resources:**
-- [ML Workflow Guide - Serving Models](../ml-workflow-guide.md#serving-models)
+- [ML Workflow Guide - Serving Models](../ml-workflow-guide.md#model-serving)
 - [ML Workflow Guide - Monitoring & Retraining](../ml-workflow-guide.md#monitoring--retraining)
 - [Cloud & DevOps Guide](../cloud-devops-guide.md)
 

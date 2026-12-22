@@ -1,0 +1,16 @@
+[project]
+name = "starter"
+version = "0.1.0"
+description = "A small Python project with the plumbing already done"
+requires-python = ">=3.11"
+dependencies = []            # nothing to install; add your own libraries here
+
+[tool.setuptools]
+packages = ["starter", "starter.jobs"]
+
+[project.scripts]
+starter = "starter.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

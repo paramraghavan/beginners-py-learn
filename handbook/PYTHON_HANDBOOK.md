@@ -9,7 +9,7 @@
 
 ## 📋 Quick Navigation
 
-**New here?** Start with [Quick Start Guide](#quick-start-guide) below.
+**New here?** Start with [Quick Start Guide](#-quick-start-guide) below.
 
 **Looking for something specific?** Jump to:
 - [Cheatsheets & Quick Reference](#-cheatsheets--quick-reference)
@@ -368,7 +368,7 @@ Located in `/quick101/`:
 ## 📊 How to Use This Handbook
 
 ### For Beginners
-1. Start with [Quick Start Guide](#quick-start-guide) section above
+1. Start with [Quick Start Guide](#-quick-start-guide) section above
 2. Work through [Python Study Guide](python-study-guide.md) chapters in order
 3. Choose your [Learning Path by Role](#-learning-paths-by-role)
 4. Practice with small projects before capstone
@@ -383,7 +383,7 @@ Located in `/quick101/`:
 1. Complete [Python Study Guide](python-study-guide.md#chapter-19-interview-questions--answers)
 2. Practice with [Interview Prep Supplement](interview-prep-supplement.md) - 50 problems + system design
 3. Study relevant sections based on role (Software Engineer, Data Scientist, etc.)
-4. Work through [Capstone Projects](#capstone-projects) if time permits
+4. Work through [Capstone Projects](projects/README.md) if time permits
 
 ### For Specific Topics
 Use Ctrl+F / Cmd+F to search this document, or navigate using the section links above.
@@ -449,7 +449,7 @@ After completing this handbook, you will be able to:
 ## ❓ FAQ
 
 **Q: Where do I start?**
-A: If you're new to Python, follow the [Quick Start Guide](#quick-start-guide). If you have Python experience, jump to the [Core Python Learning](#-core-python-learning) section.
+A: If you're new to Python, follow the [Quick Start Guide](#-quick-start-guide). If you have Python experience, jump to the [Core Python Learning](#-core-python-learning) section.
 
 **Q: How long will this take?**
 A: Beginners typically take 3-4 months for fundamentals, then choose a role-specific path (3-5 months). Experienced developers can move faster.
@@ -501,7 +501,7 @@ This handbook is built on years of teaching Python to beginners, intermediate, a
 **[Start with Chapter 1 of the Python Study Guide →](python-study-guide.md#chapter-1-setting-up-your-sandbox)**
 
 Or choose your path:
-- [Quick Start Guide](#quick-start-guide)
+- [Quick Start Guide](#-quick-start-guide)
 - [Software Engineer Path](#-software-engineer-path)
 - [Data Scientist Path](#-data-scientist-path)
 - [Data Engineer Path](#-data-engineer-path)

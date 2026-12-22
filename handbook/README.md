@@ -8,7 +8,7 @@ This is your comprehensive guide to learning Python—from complete beginner to 
 
 **New to Python?** Start here:
 1. Read [Chapter 1: Setting Up](python-study-guide.md#chapter-1-setting-up-your-sandbox) to get Python running
-2. Follow the [Quick Start Guide](PYTHON_HANDBOOK.md#quick-start-guide) (12 weeks, beginner-friendly)
+2. Follow the [Quick Start Guide](PYTHON_HANDBOOK.md#-quick-start-guide) (12 weeks, beginner-friendly)
 3. Choose your [Learning Path by Role](PYTHON_HANDBOOK.md#-learning-paths-by-role)
 
 **Already know Python?** Jump to what you need:
@@ -88,7 +88,7 @@ One-page cheatsheets for quick lookup and interviews:
 
 ### Path 1: I'm a Complete Beginner
 1. Install Python (see [Chapter 1](python-study-guide.md#chapter-1-setting-up-your-sandbox))
-2. Follow [Quick Start Guide](PYTHON_HANDBOOK.md#quick-start-guide) (weekly checklist)
+2. Follow [Quick Start Guide](PYTHON_HANDBOOK.md#-quick-start-guide) (weekly checklist)
 3. Do all code examples from [Python Study Guide](python-study-guide.md)
 4. Choose a role and follow its [Learning Path](PYTHON_HANDBOOK.md#-learning-paths-by-role)
 5. Build projects to practice
@@ -234,7 +234,7 @@ By the end of this handbook, you'll be able to:
 
 | Situation | Start With |
 |-----------|-----------|
-| Complete beginner | [Quick Start Guide](PYTHON_HANDBOOK.md#quick-start-guide) |
+| Complete beginner | [Quick Start Guide](PYTHON_HANDBOOK.md#-quick-start-guide) |
 | Know some Python | [Core Python Learning](PYTHON_HANDBOOK.md#-core-python-learning) |
 | Want to learn web development | [Software Engineer Path](paths/software-engineer-path.md) - 16 weeks |
 | Want data science track | [Data Scientist Path](paths/data-scientist-path.md) - 16 weeks |
@@ -318,7 +318,7 @@ This handbook is part of the [beginners-py-learn](https://github.com/paramraghav
 
 - ⭐ [Read PYTHON_HANDBOOK.md for complete overview](PYTHON_HANDBOOK.md)
 - 📖 [Start with Python Study Guide Chapter 1](python-study-guide.md#chapter-1-setting-up-your-sandbox)
-- 🚀 [Follow the Quick Start Guide](PYTHON_HANDBOOK.md#quick-start-guide)
+- 🚀 [Follow the Quick Start Guide](PYTHON_HANDBOOK.md#-quick-start-guide)
 - 🎯 [Choose your Learning Path](PYTHON_HANDBOOK.md#-learning-paths-by-role)
 
 ---

@@ -35,8 +35,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 
 **Resources:**
 - [Python Study Guide - Chapter 1](../python-study-guide.md#chapter-1-setting-up-your-sandbox)
-- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-fundamentals)
-- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#1-python-syntax-essentials)
+- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-basics)
+- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#python-syntax-essentials)
 
 **Daily Practice (1-2 hours):**
 - Day 1-2: Install Python, create virtual environment, run first script
@@ -56,8 +56,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Use *args, **kwargs effectively
 
 **Resources:**
-- [Python Study Guide - Chapter 4: Control Flow](../python-study-guide.md#chapter-4-control-flow)
-- [Python Study Guide - Chapter 5: Functions](../python-study-guide.md#chapter-5-functions-modularity)
+- [Python Study Guide - Chapter 2: Control Flow](../python-study-guide.md#24-control-flow-ifelifelse)
+- [Python Study Guide - Chapter 4: Functions](../python-study-guide.md#chapter-4-functions--functional-programming)
 - [Quick Reference Cards - Functions](../quick-reference-cards.md#functions)
 
 **Daily Practice (1-2 hours):**
@@ -79,8 +79,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 
 **Resources:**
 - [Python Study Guide - Chapter 3: Data Structures](../python-study-guide.md#chapter-3-data-structures)
-- [Quick Reference Cards - Data Structures](../quick-reference-cards.md#2-common-data-structures-operations)
-- [Quick Reference Cards - Big-O Complexity](../quick-reference-cards.md#8-big-o-complexity-cheat-sheet)
+- [Quick Reference Cards - Data Structures](../quick-reference-cards.md#data-structures-operations)
+- [Quick Reference Cards - Big-O Complexity](../quick-reference-cards.md#big-o-complexity-cheat-sheet)
 
 **Daily Practice (1-2 hours):**
 - Day 1-2: Lists - methods, slicing, comprehensions
@@ -101,11 +101,11 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Use context managers
 
 **Resources:**
-- [Python Study Guide - Chapter 7: File Handling](../python-study-guide.md#chapter-7-file-operations)
-- [Python Study Guide - Chapter 8: Exception Handling](../python-study-guide.md#chapter-8-exception-handling)
-- [Python Study Guide - Chapter 9: Object-Oriented Programming](../python-study-guide.md#chapter-9-object-oriented-programming)
-- [Quick Reference Cards - File I/O](../quick-reference-cards.md#6-file-io-patterns)
-- [Quick Reference Cards - Exception Handling](../quick-reference-cards.md#7-exception-handling)
+- [Python Study Guide - Chapter 7: File Handling](../python-study-guide.md#chapter-7-file-io--serialization)
+- [Python Study Guide - Chapter 6: Exception Handling](../python-study-guide.md#chapter-6-error-handling--exceptions)
+- [Python Study Guide - Chapter 5: Object-Oriented Programming](../python-study-guide.md#chapter-5-object-oriented-programming)
+- [Quick Reference Cards - File I/O](../quick-reference-cards.md#file-io-patterns)
+- [Quick Reference Cards - Exception Handling](../quick-reference-cards.md#exception-handling)
 
 **Daily Practice (1-2 hours):**
 - Day 1-2: File reading/writing (text, JSON, CSV)
@@ -134,9 +134,9 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Understand decorators
 
 **Resources:**
-- [Python Study Guide - Chapter 9: OOP](../python-study-guide.md#chapter-9-object-oriented-programming)
-- [Python Study Guide - Chapter 10: Design Patterns](../python-study-guide.md#chapter-10-design-patterns)
-- [Quick Reference Cards - OOP Quick Reference](../quick-reference-cards.md#10-oop-quick-reference)
+- [Python Study Guide - Chapter 5: OOP](../python-study-guide.md#chapter-5-object-oriented-programming)
+- [Python Study Guide - Chapter 14: Design Patterns](../python-study-guide.md#chapter-14-design-patterns)
+- [Quick Reference Cards - OOP Quick Reference](../quick-reference-cards.md#oop-quick-reference)
 
 **Daily Practice (2 hours):**
 - Day 1-2: Inheritance, method overriding, super()
@@ -157,10 +157,10 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Prepare for technical interviews
 
 **Resources:**
-- [Quick Reference Cards - Big-O Complexity](../quick-reference-cards.md#8-big-o-complexity-cheat-sheet)
-- [Interview Prep Supplement - Coding Problems](../interview-prep-supplement.md#coding-fundamentals)
-- [Interview Prep - Arrays & Lists Problems](../interview-prep-supplement.md#arrays--lists)
-- [Interview Prep - Sorting Problems](../interview-prep-supplement.md#sorting)
+- [Quick Reference Cards - Big-O Complexity](../quick-reference-cards.md#big-o-complexity-cheat-sheet)
+- [Interview Prep Supplement - Coding Problems](../interview-prep-supplement.md#50-essential-coding-problems)
+- [Interview Prep - Arrays & Lists Problems](../interview-prep-supplement.md#arrays--strings-8-problems)
+- [Interview Prep - Sorting Problems](../interview-prep-supplement.md#sorting--searching-6-problems)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Sorting algorithms (bubble, merge, quick) + 3 problems
@@ -181,7 +181,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Measure code coverage
 
 **Resources:**
-- [Python Study Guide - Chapter 14: Testing](../python-study-guide.md#chapter-14-testing-debugging)
+- [Python Study Guide - Chapter 17: Testing](../python-study-guide.md#chapter-17-testing--code-quality)
 - Tests should cover code from Weeks 5-6 projects
 
 **Daily Practice (2 hours):**
@@ -205,7 +205,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 **Resources:**
 - [Web Development Guide - HTTP & REST Principles](../web-development-guide.md#http--rest-principles)
 - [Web Development Guide - FastAPI Basics](../web-development-guide.md#fastapi-basics)
-- [Web Development Guide - Request/Response Handling](../web-development-guide.md#requestresponse-handling)
+- [Web Development Guide - Request/Response Handling](../web-development-guide.md#request--response-handling)
 - [Quick Reference Cards - HTTP Methods](../quick-reference-cards.md)
 
 **Daily Practice (2-3 hours):**
@@ -235,11 +235,11 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Understand relationships (1-to-N, N-to-N)
 
 **Resources:**
-- [Database Operations Guide - SQL Fundamentals](../database-operations-guide.md#sql-fundamentals)
-- [Database Operations Guide - SQLAlchemy ORM](../database-operations-guide.md#sqlalchemy-orm)
-- [Database Operations Guide - Modeling](../database-operations-guide.md#modeling-relationships)
-- [Database Operations Guide - Querying Patterns](../database-operations-guide.md#querying-patterns)
-- [Quick Reference Cards - SQL Essentials](../quick-reference-cards.md#11-sql-essentials)
+- [Database Operations Guide - SQL Fundamentals](../database-operations-guide.md#sql-basics)
+- [Database Operations Guide - SQLAlchemy ORM](../database-operations-guide.md#sqlalchemy-core--orm)
+- [Database Operations Guide - Modeling](../database-operations-guide.md#models--relationships)
+- [Database Operations Guide - Querying Patterns](../database-operations-guide.md#querying-data)
+- [Quick Reference Cards - SQL Essentials](../quick-reference-cards.md#sql-essentials)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Database design, normalization
@@ -260,10 +260,10 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Handle errors and validation
 
 **Resources:**
-- [Web Development Guide - FastAPI Advanced](../web-development-guide.md#advanced-features)
-- [Web Development Guide - Authentication & JWT](../web-development-guide.md#authentication--jwt-tokens)
+- [Web Development Guide - FastAPI Advanced](../web-development-guide.md#fastapi-advanced)
+- [Web Development Guide - Authentication & JWT](../web-development-guide.md#authentication--jwt)
 - [Web Development Guide - Database Integration](../web-development-guide.md#database-integration)
-- [Web Development Guide - Error Handling](../web-development-guide.md#error-handling--validation)
+- [Web Development Guide - Error Handling](../web-development-guide.md#error-handling)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Database integration with SQLAlchemy
@@ -286,7 +286,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 **Resources:**
 - [Web Development Guide - Testing APIs](../web-development-guide.md#testing-apis)
 - [Web Development Guide - API Documentation](../web-development-guide.md#api-documentation)
-- [Web Development Guide - Performance Optimization](../web-development-guide.md#performance-optimization)
+- [Web Development Guide - Performance Optimization](../web-development-guide.md#performance--optimization)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Writing tests for FastAPI endpoints
@@ -344,8 +344,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 **Resources:**
 - [Cloud & DevOps Guide - Docker Fundamentals](../cloud-devops-guide.md#docker-fundamentals)
 - [Cloud & DevOps Guide - Docker Best Practices](../cloud-devops-guide.md#docker-best-practices)
-- [Cloud & DevOps Guide - Docker Compose](../cloud-devops-guide.md#docker-compose-for-local-development)
-- [Quick Reference Cards - Docker Commands](../quick-reference-cards.md#12-docker-commands)
+- [Cloud & DevOps Guide - Docker Compose](../cloud-devops-guide.md#docker-compose)
+- [Quick Reference Cards - Docker Commands](../quick-reference-cards.md#docker-commands)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Dockerfile best practices, multi-stage builds
@@ -368,7 +368,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 **Resources:**
 - [Cloud & DevOps Guide - CI/CD Pipelines](../cloud-devops-guide.md#cicd-pipelines)
 - [Cloud & DevOps Guide - GitHub Actions](../cloud-devops-guide.md#github-actions)
-- [Cloud & DevOps Guide - Real-World Deployment](../cloud-devops-guide.md#real-world-deployment-checklist)
+- [Cloud & DevOps Guide - Real-World Deployment](../cloud-devops-guide.md#deployment-checklist)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: GitHub Actions setup, basic workflow
@@ -389,9 +389,9 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Implement monitoring and logging
 
 **Resources:**
-- [Cloud & DevOps Guide - AWS for Python](../cloud-devops-guide.md#aws-for-python-developers)
+- [Cloud & DevOps Guide - AWS for Python](../cloud-devops-guide.md#aws-services-for-python)
 - [Cloud & DevOps Guide - Logging & Monitoring](../cloud-devops-guide.md#logging--monitoring)
-- [Quick Reference Cards - AWS CLI Essentials](../quick-reference-cards.md#13-aws-cli-essentials)
+- [Quick Reference Cards - AWS CLI Essentials](../quick-reference-cards.md#aws-cli-essentials)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: AWS RDS setup, security groups, connection
@@ -414,7 +414,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - [Interview Prep Supplement - Complete Guide](../interview-prep-supplement.md)
 - [Interview Prep - System Design](../interview-prep-supplement.md#system-design-basics)
 - [Interview Prep - Behavioral Interviews](../interview-prep-supplement.md#behavioral-interviews)
-- [Interview Prep - 50 Coding Problems](../interview-prep-supplement.md#coding-fundamentals)
+- [Interview Prep - 50 Coding Problems](../interview-prep-supplement.md#50-essential-coding-problems)
 
 **Daily Practice (3-4 hours):**
 - Day 1-2: Solve 10 coding problems (mix of types)
@@ -482,7 +482,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python software
 - Strings: 4 problems
 - Miscellaneous: 5 problems
 
-Reference: [Interview Prep Supplement - 50 Problems](../interview-prep-supplement.md#coding-fundamentals)
+Reference: [Interview Prep Supplement - 50 Problems](../interview-prep-supplement.md#50-essential-coding-problems)
 
 ---
 

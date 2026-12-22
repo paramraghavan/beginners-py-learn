@@ -156,7 +156,7 @@ class DataPreprocessor:
 
     def encode_categorical(self, df: pd.DataFrame, fit: bool = True) -> pd.DataFrame:
         """Encode categorical variables"""
-        categorical_cols = df.select_dtypes(include=['object']).columns
+        categorical_cols = df.select_dtypes(exclude=['number', 'bool']).columns
 
         df_encoded = df.copy()
 
@@ -169,7 +169,7 @@ class DataPreprocessor:
                 # Use one-hot encoding
                 dummies = pd.get_dummies(df_encoded[col], prefix=col, drop_first=True)
                 df_encoded = pd.concat([df_encoded, dummies], axis=1)
-                df_encoded.drop(col, axis=1, inplace=True)
+                df_encoded = df_encoded.drop(columns=col)
 
         print(f"Encoded {len(categorical_cols)} categorical columns")
         return df_encoded

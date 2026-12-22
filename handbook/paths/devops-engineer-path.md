@@ -38,9 +38,9 @@ This is a comprehensive 16-week curriculum to become a job-ready Python DevOps e
 
 **Resources:**
 - [Python Study Guide - Chapter 1](../python-study-guide.md#chapter-1-setting-up-your-sandbox)
-- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-fundamentals)
-- [Python Study Guide - Chapter 5: Functions](../python-study-guide.md#chapter-5-functions-modularity)
-- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#1-python-syntax-essentials)
+- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-basics)
+- [Python Study Guide - Chapter 4: Functions](../python-study-guide.md#chapter-4-functions--functional-programming)
+- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#python-syntax-essentials)
 
 **Daily Practice (1-2 hours):**
 - Day 1-2: Python installation, virtual environments
@@ -82,7 +82,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python DevOps e
 - Use Git for infrastructure code
 
 **Resources:**
-- [Quick Reference Cards - Git Commands](../quick-reference-cards.md#10-git-commands)
+- [Quick Reference Cards - Git Commands](../quick-reference-cards.md#git-commands)
 - Git documentation
 - GitHub workflow documentation
 
@@ -139,7 +139,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python DevOps e
 **Resources:**
 - [Cloud & DevOps Guide - Docker Fundamentals](../cloud-devops-guide.md#docker-fundamentals)
 - [Cloud & DevOps Guide - Docker Best Practices](../cloud-devops-guide.md#docker-best-practices)
-- [Quick Reference Cards - Docker Commands](../quick-reference-cards.md#12-docker-commands)
+- [Quick Reference Cards - Docker Commands](../quick-reference-cards.md#docker-commands)
 - Docker documentation
 
 **Daily Practice (2-3 hours):**
@@ -161,7 +161,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python DevOps e
 - Set up local development environments
 
 **Resources:**
-- [Cloud & DevOps Guide - Docker Compose](../cloud-devops-guide.md#docker-compose-for-local-development)
+- [Cloud & DevOps Guide - Docker Compose](../cloud-devops-guide.md#docker-compose)
 - Docker Compose documentation
 - Container orchestration patterns
 
@@ -263,8 +263,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python DevOps e
 - Work with RDS for databases
 
 **Resources:**
-- [Cloud & DevOps Guide - AWS for Python](../cloud-devops-guide.md#aws-for-python-developers)
-- [Quick Reference Cards - AWS CLI](../quick-reference-cards.md#13-aws-cli-essentials)
+- [Cloud & DevOps Guide - AWS for Python](../cloud-devops-guide.md#aws-services-for-python)
+- [Quick Reference Cards - AWS CLI](../quick-reference-cards.md#aws-cli-essentials)
 - AWS documentation
 
 **Daily Practice (2-3 hours):**

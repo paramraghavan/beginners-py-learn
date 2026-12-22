@@ -38,9 +38,9 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 
 **Resources:**
 - [Python Study Guide - Chapter 1](../python-study-guide.md#chapter-1-setting-up-your-sandbox)
-- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-fundamentals)
-- [Python Study Guide - Chapter 5: Functions](../python-study-guide.md#chapter-5-functions-modularity)
-- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#1-python-syntax-essentials)
+- [Python Study Guide - Chapter 2: Basics](../python-study-guide.md#chapter-2-python-basics)
+- [Python Study Guide - Chapter 4: Functions](../python-study-guide.md#chapter-4-functions--functional-programming)
+- [Quick Reference Cards - Python Syntax](../quick-reference-cards.md#python-syntax-essentials)
 
 **Daily Practice (1-2 hours):**
 - Day 1-2: Python installation, venv, pip setup
@@ -60,9 +60,9 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 - Design database schemas
 
 **Resources:**
-- [Database Operations Guide - SQL Fundamentals](../database-operations-guide.md#sql-fundamentals)
-- [Quick Reference Cards - SQL Essentials](../quick-reference-cards.md#11-sql-essentials)
-- [Quick Reference Cards - File I/O](../quick-reference-cards.md#6-file-io-patterns)
+- [Database Operations Guide - SQL Fundamentals](../database-operations-guide.md#sql-basics)
+- [Quick Reference Cards - SQL Essentials](../quick-reference-cards.md#sql-essentials)
+- [Quick Reference Cards - File I/O](../quick-reference-cards.md#file-io-patterns)
 
 **Daily Practice (2 hours):**
 - Day 1-2: SELECT, WHERE, JOIN basics
@@ -84,7 +84,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 
 **Resources:**
 - [Database Operations Guide - PostgreSQL Specifics](../database-operations-guide.md#postgresql-specifics)
-- [Database Operations Guide - Modeling Relationships](../database-operations-guide.md#modeling-relationships)
+- [Database Operations Guide - Modeling Relationships](../database-operations-guide.md#models--relationships)
 - PostgreSQL documentation
 
 **Daily Practice (2 hours):**
@@ -106,9 +106,9 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 - Handle transactions in code
 
 **Resources:**
-- [Database Operations Guide - SQLAlchemy ORM](../database-operations-guide.md#sqlalchemy-orm)
-- [Database Operations Guide - Raw SQL with Python](../database-operations-guide.md#raw-sql-vs-orm-tradeoffs)
-- [Quick Reference Cards - File I/O](../quick-reference-cards.md#6-file-io-patterns)
+- [Database Operations Guide - SQLAlchemy ORM](../database-operations-guide.md#sqlalchemy-core--orm)
+- [Database Operations Guide - Raw SQL with Python](../database-operations-guide.md#raw-sql-vs-orm)
+- [Quick Reference Cards - File I/O](../quick-reference-cards.md#file-io-patterns)
 
 **Daily Practice (2 hours):**
 - Day 1-2: psycopg2 basics, SQL Alchemy setup
@@ -183,7 +183,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 - Handle data anomalies
 
 **Resources:**
-- [Python Study Guide - Chapter 14: Testing](../python-study-guide.md#chapter-14-testing-debugging)
+- [Python Study Guide - Chapter 17: Testing](../python-study-guide.md#chapter-17-testing--code-quality)
 - Great Expectations library
 - Data quality frameworks
 
@@ -238,8 +238,8 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 - Optimize cloud data access
 
 **Resources:**
-- [Cloud & DevOps Guide - AWS for Python](../cloud-devops-guide.md#aws-for-python-developers)
-- [Quick Reference Cards - AWS CLI](../quick-reference-cards.md#13-aws-cli-essentials)
+- [Cloud & DevOps Guide - AWS for Python](../cloud-devops-guide.md#aws-services-for-python)
+- [Quick Reference Cards - AWS CLI](../quick-reference-cards.md#aws-cli-essentials)
 - AWS documentation
 
 **Daily Practice (2-3 hours):**
@@ -342,7 +342,7 @@ This is a comprehensive 16-week curriculum to become a job-ready Python data eng
 **Resources:**
 - [Cloud & DevOps Guide - Docker Fundamentals](../cloud-devops-guide.md#docker-fundamentals)
 - [Cloud & DevOps Guide - Docker Best Practices](../cloud-devops-guide.md#docker-best-practices)
-- [Quick Reference Cards - Docker Commands](../quick-reference-cards.md#12-docker-commands)
+- [Quick Reference Cards - Docker Commands](../quick-reference-cards.md#docker-commands)
 
 **Daily Practice (2-3 hours):**
 - Day 1-2: Dockerfile for data pipelines

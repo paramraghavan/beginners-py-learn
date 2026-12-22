@@ -586,7 +586,7 @@ def confirm_payment(
 
 # Stripe webhook
 @app.post("/webhooks/stripe")
-def stripe_webhook(request: Request):
+async def stripe_webhook(request: Request):
     """Handle Stripe webhooks"""
     payload = await request.body()
     sig_header = request.headers.get('stripe-signature')

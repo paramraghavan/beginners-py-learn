@@ -4800,6 +4800,9 @@ def fast_search(data, target):
 # count = data.count(42)
 ```
 </details>
+
+---
+
 ## Chapter 11: Intermediate Python
 
 ### 11.1 Decorators

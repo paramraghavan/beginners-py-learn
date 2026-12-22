@@ -23,7 +23,7 @@ The five projects below are detailed plans. If you want working code to copy and
 | 1 | [Todo App](#01-full-stack-todo-app) | 4 weeks | Intermediate | Software Engineers | FastAPI, PostgreSQL, Docker, CI/CD |
 | 2 | [ETL Pipeline](#02-etl-pipeline) | 4 weeks | Intermediate-Advanced | Data Engineers | Python, Spark, Airflow, AWS S3 |
 | 3 | [ML Model API](#03-ml-model-api) | 4 weeks | Intermediate-Advanced | Data Scientists | scikit-learn, TensorFlow, FastAPI |
-| 4 | [Chat App](#04-real-time-chat) | 3 weeks | Intermediate | Full-Stack | FastAPI, WebSockets, Redis, React |
+| 4 | [Chat App](#04-real-time-chat-application) | 3 weeks | Intermediate | Full-Stack | FastAPI, WebSockets, Redis, React |
 | 5 | [E-Commerce](#05-e-commerce-backend) | 5 weeks | Advanced | Full-Stack/Backend | FastAPI, PostgreSQL, Stripe, Celery |
 
 ---

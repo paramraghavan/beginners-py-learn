@@ -1,0 +1,22 @@
+# Settings for the project. Folders and files are relative to this file.
+# Never put passwords or keys here. Use an environment variable (see README.md).
+
+[app]
+log_level = "INFO"            # DEBUG shows more detail
+log_format = "text"           # "json" suits log tools such as Splunk or CloudWatch
+log_file = "logs/starter.log"
+output_dir = "output"
+
+[clean_csv]
+input = "sample_data/signups.csv"
+
+[fetch_api]
+url = "https://jsonplaceholder.typicode.com/posts"   # a free test service with invented data
+first_id = 1
+last_id = 10
+workers = 4
+timeout_seconds = 10
+
+[count_words]
+inbox = "sample_data/inbox"
+workers = 3
