@@ -5,9 +5,7 @@ Various options
 ## pdb
 
 ```python
-import pdb
-
-pdb_settrace()
+breakpoint()  # stops here. Before Python 3.7: import pdb; pdb.set_trace()
 ```
 
 # Importing jwt and invoking functon jwt.decode(), error decode not found in module jwt.

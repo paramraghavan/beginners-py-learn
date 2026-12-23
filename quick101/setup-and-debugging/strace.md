@@ -8,8 +8,8 @@ strace [options] command [args]
 
 > In scenarios where the script hangs at a particular point and you don't know where run
 >> strace python_script
->>> once the script hangs perform ctrl+c
-> > > this should give you the stack trace.
+>>> once the script hangs, look at the last line: it is the system call the script is waiting in.
+>>> Press ctrl+c to stop. strace does not show the Python lines. For those, use `py-spy dump --pid <PID>`.
 
 ## Common usage patterns
 
@@ -37,16 +37,16 @@ strace -ff -o trace python script.py # Each process to separate file
 ### 4. Filter specific system calls
 
 ```bash
-strace -e open,read,write ls        # Only file operations
-strace -e network python script.py  # Only network calls
-strace -e file python script.py     # Only file-related calls
+strace -e trace=openat,read,write ls  # Only open, read and write
+strace -e trace=%network python script.py  # Only network calls
+strace -e trace=%file python script.py     # Only calls that take a file name
 ```
 
 ### 5. Show full strings (not truncated)
 
 ```bash
 strace -s 1024 python script.py     # Show up to 1024 chars
-strace -s 0 python script.py        # Show full strings
+strace -s 100000 python script.py   # Show very long strings (-s 0 shows no text at all)
 ```
 
 ### 6. Attach to running process
@@ -71,15 +71,15 @@ strace -r python script.py          # Relative timestamps
 strace -f -s 1024 -o /tmp/debug.txt python script.py
 
 # Network debugging
-strace -e network -f python script.py
+strace -e trace=%network -f python script.py
 
 # File access debugging
-strace -e open,read,write,stat -f python script.py
+strace -e trace=%file,read,write -f python script.py
 ```
 
 ## What you'll see
 
-- `open("/path/file", O_RDONLY)` - Opening files
+- `openat(AT_FDCWD, "/path/file", O_RDONLY)` - Opening files (`open(...)` on older systems)
 - `read(3, "data", 1024)` - Reading data
 - `write(1, "output", 6)` - Writing to stdout
 - `execve("/usr/bin/python", ...)` - Process execution

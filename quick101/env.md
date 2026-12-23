@@ -10,9 +10,9 @@ print(dict(os.environ))
 
 # Get the value of
 # 'foo' environment variable
-# export foo = bar  # in the Local Operating System
-foo = os.environ['foo']
-foo = os.environ.get('foo')
+# export foo=bar  # in the terminal, before you start Python (no spaces around =)
+foo = os.environ['foo']      # KeyError if it isn't set
+foo = os.environ.get('foo')  # None if it isn't set
 
 # Modify the value of
 # 'foo'  environment variable 

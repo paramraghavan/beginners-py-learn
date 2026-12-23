@@ -81,8 +81,9 @@ print_and_log("This appears in console and log file")
 - Can easily restore original `print()` if needed: `builtins.print = _original_print`
 
 # How to make it work with all my libraries/modules
-To make this work you override it **before** importing other modules.
-Here's why:
+Override `print` once, at the top of the file you start. It then works for all modules, also for those that are
+already imported, because Python looks up `print` each time it is called. Do it first, so that you also catch what
+modules print **while** they are imported:
 
 ```python
 import builtins
@@ -104,7 +105,7 @@ def custom_print(*args, sep=' ', end='\n', file=None, flush=False):
     _original_print(*args, sep=sep, end=end, file=file, flush=flush)
 
 
-# Override BEFORE importing other modules
+# Override first, to also catch prints during the imports
 builtins.print = custom_print
 
 # Now import modules - they will use custom_print
@@ -118,13 +119,12 @@ from my_module import some_function
 **Important timing consideration:**
 
 ```python
-# ❌ This WON'T work for already-imported modules
-import pandas as pd
+import my_module  # prints while it is imported: NOT caught
 import builtins
 
-builtins.print = custom_print  # Too late! pandas already imported
+builtins.print = custom_print
 
-# pandas will still use original print
+my_module.some_function()  # prints now: caught
 ```
 
 **Best practice - put override in a separate file:**
@@ -166,5 +166,5 @@ import requests
 # Now all modules use the custom print
 print("This is logged!")
 ```
-This way, the override happens before any other module imports, so all `print()` calls system-wide will use your custom
-version.
+This way, the override happens before any other import, so all `print()` calls in this program use your custom version.
+The exception is a module that saved the original function for itself, for example with `my_print = print`.
