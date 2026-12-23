@@ -1,590 +1,198 @@
-# The Complete Guide to Learning Coding in 2026
+# Learning to code with AI
 
-## Essence & Takeaways - Tutor's Enhanced Edition
+**AI can write code for you. It can't understand it for you.** Use it as a tutor that explains, not as a machine that does your homework.
 
-Based on the insights shared by Aishwarya Srinivasan, this document outlines the paradigm shift in software development
-in 2026. With AI tools like Cursor and Claude handling syntax translation, the traditional approach to learning
-programming languages is obsolete. Instead, modern builders must focus on system architecture, data structures, and a
-refined Software Development Life Cycle (SDLC).
+**The main rule: try first, then ask.** Ten minutes of trying teaches you more than a perfect answer you copied.
 
----
+On this page, **You type** is your message to the AI, **The AI answers** is what comes back, and **You do** is your own work, away from the chat.
 
-## 1. The Paradigm Shift: Why "Which Language?" is the Wrong Question
+Already comfortable with Python? Go to [AI coding for new code and maintenance](../handbook/ai_coding.md).
 
-In the past, transitioning between languages meant retraining your brain on syntax. Today, AI has solved the code
-translation problem. Therefore, the focus should shift from memorizing syntax to understanding foundational building
-blocks.
+## Why you still need to understand it
 
-**The Reality Check:**
+A calculator gives you an answer in a second. If you typed the wrong sum, only someone who understands the problem will notice. AI is the same.
 
-- In 2015: Learning a new language meant 6 months of struggle
-- In 2026: Learning a new language means understanding its ecosystem (2-3 weeks)
+One student was absent, so one score is empty.
 
-**Recommendation:** Start with Python. It remains the anchor of the AI ecosystem, boasting:
+**You type:** "Write code for the average score."
 
-- The largest libraries (500,000+ packages on PyPI)
-- Most active community for AI/ML development
-- Vast integration with modern AI tools
-- Easiest syntax to learn (you're not fighting the language)
-
-**Tutor's Insight:** Python is like learning to cook with a well-designed kitchen. Other languages are like using
-different kitchens—the cooking principles are the same, only the tools differ.
-
----
-
-## 2. Core Foundations Over Memorization
-
-Rather than reading documentation to memorize functions, developers must master how data moves and how applications are
-structured. Key areas of focus include:
-
-### Data Structures: The Building Blocks of Software
-
-| Concept          | Description & Real-World Analogy                                       | When to Use                                                           |
-|------------------|------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| **Lists**        | A row of numbered lockers; items can be swapped in/out. Order matters. | Sequences where order is important (queue, timeline, to-do list)      |
-| **Dictionaries** | A phonebook; look up values via names (keys). Fast lookup by name.     | Real-world objects (user profiles, configs, mappings)                 |
-| **Tuples**       | A sealed envelope; contents cannot be changed once set. Immutable.     | Data that shouldn't change (coordinates, constants, function returns) |
-| **Sets**         | A VIP guest list; no duplicates allowed, order doesn't matter.         | Unique collections (member checking, deduplication)                   |
-
-**Tutor's Example - Building a User System:**
+**The AI answers:**
 
 ```python
-# Wrong approach: Trying to remember how to use each structure
-users = ["Alice", "Bob", "Charlie"]  # Should be dictionary
-user_ages = [28, 35, 42]  # Scattered data
-
-# Correct approach: Data structure matches real-world relationship
-users = {
-    "alice": {"age": 28, "email": "alice@example.com"},
-    "bob": {"age": 35, "email": "bob@example.com"},
-    "charlie": {"age": 42, "email": "charlie@example.com"}
-}
-
-# Now you can:
-print(users["alice"]["age"])  # 28 (meaningful lookup)
-users["alice"]["age"] = 29  # Update easily
+scores = [10, None, 20]
+average = sum(score or 0 for score in scores) / len(scores)
+print(average)
 ```
 
-### Execution Flow: Python Reads Top to Bottom
+**You do:** run it. It prints `10.0`, with no error. Is that right? If absent means **zero**, yes. If absent students **don't count**, the average is **15**. The AI chose one without telling you. You notice only if you understand what `or 0` does.
 
-Python is interpreted line-by-line. Think of it as reading a recipe out loud and executing each step in strict sequence.
+| The AI can | You still need to |
+|---|---|
+| Write the code | Know what the right answer is |
+| Explain the code | Check that the explanation is true |
+| Suggest a fix | Know if it fixes the cause, or only hides it |
+| Offer three ways to do it | Choose the one that fits |
 
-**Tutor's Analogy:**
+**Watch out:** reading AI code feels like learning, because it all makes sense while you look at it. Writing it yourself is different, like swimming and watching someone swim.
 
-- Your code is a recipe
-- Each line is a step
-- Steps happen in order
-- You can't bake a cake before mixing ingredients
+## What to learn yourself
 
-**Critical for AI Collaboration:**
-When asking AI to write code, being explicit about ORDER is essential:
+You don't need to memorize every function. You do need these, because without them you can't tell when the AI is wrong:
 
-- "First, validate the email"
-- "Then, check if user exists"
-- "Finally, save to database"
+| Learn | So that you can |
+|---|---|
+| [Variables, `if` and loops](../handbook/python_basics.md) | Follow the code line by line |
+| [Lists, dictionaries, sets and tuples](../handbook/python_collections.md) | Choose the right place for your data |
+| [Functions](../handbook/python_functions.md) | Split a program into small parts that each do one job |
+| [Errors and debugging](../handbook/python_errors_debugging.md) | Find out what went wrong |
+| [Testing](../handbook/python_testing.md) | Prove that the code works |
 
-### Modularity: Break Code Into Purpose-Built Chunks
+## How to learn with it
 
-Like a house where you don't sleep in the kitchen, code should be organized by purpose. Each function should do ONE
-thing well.
+| Step | You do | You type | The AI answers |
+|---|---|---|---|
+| **1. Try** | Write it yourself first, even if it doesn't work | | |
+| **2. Ask** | | Your code, and "Give me one hint" | A hint, not the full code |
+| **3. Predict** | Say what the code will print. Then run it | | |
+| **4. Break it** | Try empty, wrong and unusual input | "Why does it fail with an empty list?" | The reason |
+| **5. Repeat** | Close the chat, and write it again from memory | | |
 
-**Anti-Pattern (Spaghetti Code):**
+If you can't do step 5, you haven't learned it yet. Most of the work is in the "You do" column, and that's where you learn.
+
+## Prompts to copy
+
+### You're stuck
+
+**You type:**
+
+```text
+I'm learning Python. I want to <goal>. Here is my code: <code>.
+Give me one hint. Don't give me the answer.
+```
+
+**The AI answers** with a hint. **You do:** try again with it. Still stuck? Ask for one more hint.
+
+### You get an error
+
+**You type:**
+
+```text
+I ran this code: <code>.
+I expected <result>, but I got this full error: <error>.
+Explain what the error means, and which line to look at. Don't fix it yet.
+```
+
+**The AI answers** with the meaning, and a line. **You do:** fix that line yourself, and run it again.
+
+### You don't understand some code
+
+**You type:**
+
+```text
+Explain this code line by line, for a beginner: <code>.
+Use the input <example>, and show the value of each variable after each line.
+```
+
+**The AI answers** with each line and its values. **You do:** add a few `print()` lines, and check that the values are right.
+
+### You want practice
+
+**You type:**
+
+```text
+I just learned <topic>. Give me 3 small exercises, from easy to hard.
+Don't show the answers. Check my answer when I send it.
+```
+
+**The AI answers** with three exercises. **You do:** solve one, run it, and send your code. It tells you what to improve.
+
+### Ask better questions
+
+| Weak question | Better, because it gives the AI something to work with |
+|---|---|
+| "Fix my code." | Your code, the full error, and what you expected |
+| "Make me a web app." | One small part: "Read a list of expenses, and add them up" |
+| "How do I use dictionaries?" | "When is a dictionary better than a list? Show one short example" |
+
+## Example: find the AI's mistake
+
+**You type:** "Write a function that adds up my expenses for one category."
+
+**The AI answers:**
 
 ```python
-def process_user():
-# Read from file
-# Validate data
-# Connect to database
-# Save user
-# Send email
-# Log activity
-# Return result
-# 200+ lines of tangled code
+def total_for(expenses, category):
+    return sum(e["amount"] for e in expenses if e["category"] == category)
+
+
+expenses = [
+    {"category": "food", "amount": 12.5},
+    {"category": "Food", "amount": 4.0},
+    {"category": "travel", "amount": 30.0},
+]
+print(total_for(expenses, "food"))
 ```
 
-**Better Pattern (Modular Code):**
+**You do:** work out what it should print. Then run it.
+
+<details>
+<summary>What happens, and how to fix it</summary>
+
+It prints `12.5`, but you spent `16.5` on food. To Python, `"Food"` and `"food"` are different. There is no error, only a wrong number.
 
 ```python
-def read_user_data(file_path):
-    """Read user data from file"""
-    # 10 lines
-    return user_data
-
-
-def validate_user(user_data):
-    """Validate user email and age"""
-    # 5 lines
-    return is_valid
-
-
-def save_to_database(user_data):
-    """Save user to database"""
-    # 8 lines
-    return saved_user
-
-
-def send_welcome_email(email):
-    """Send welcome email"""
-    # 6 lines
-    return email_sent
-
-
-def create_user(file_path):
-    """Orchestrate user creation"""
-    data = read_user_data(file_path)
-    if validate_user(data):
-        user = save_to_database(data)
-        send_welcome_email(user.email)
-        return user
+def total_for(expenses, category):
+    wanted = category.lower()
+    return sum(e["amount"] for e in expenses if e["category"].lower() == wanted)
 ```
 
-**Tutor's Insight:** Modular code is easier for:
+Now it prints `16.5`. You found this because you worked out the answer yourself before you ran the code. Next time, **you type** the rule too: "Treat Food and food as the same category."
 
-- You to debug (find errors faster)
-- AI to understand (shorter functions = clearer context)
-- Teams to maintain (one person understands one module)
-- Future you to remember (what was this function supposed to do?)
+</details>
 
-### Libraries & Versioning: Leverage External Code
+## Mistakes to watch for
 
-Use well-tested, battle-hardened libraries instead of reinventing the wheel.
+| The AI may | You do, or type |
+|---|---|
+| Sound sure when it's wrong | Run the code, and check the result by hand |
+| Use a function or package that doesn't exist, or an old way of doing things | Look in the official documentation before you install or use it |
+| Write more than you need | **You type:** "What is the simplest version for a beginner?" |
+| Hide errors, for example with an empty `except` | **You type:** "What happens when this fails?" |
+| Put a password in the code | Keep it out of the code. See [secrets and environment variables](../handbook/security-best-practices.md#secrets--environment-variables) |
 
-**Why Library Versions Matter:**
+**Never paste** passwords, keys or other people's data into a chat.
 
-```ini
-# ❌ WRONG: No versions specified
-pandas
-numpy
-fastapi
+## Your first project
 
-# ✅ CORRECT: Exact versions pinned
-pandas==2.0.3
-numpy==1.24.3
-fastapi==0.104.1
-```
+Most of this is your own work. Use the prompts above when you're stuck.
 
-**What Happens Without Pinned Versions:**
+Choose something small that you would use, such as an expense tracker. Leave logins, passwords and payments for later: mistakes there can hurt real people.
 
-- Week 1: You install pandas 2.0 (your code works)
-- Week 8: Pandas releases 3.0 with breaking changes
-- Your code suddenly fails in production
-- You spend days debugging "why did this break?"
+1. **Write down what it does,** in two or three sentences, and what it doesn't do.
+2. **Build the smallest version that works:** add up a list of expenses that you typed into the code.
+3. **Add one thing at a time:** read the expenses from a file, then show a total for each category, then save a report.
+4. **After each step,** run it, try to break it, and save it with Git.
+5. **Show it to someone.** What they find confusing is your next step.
 
-**Rule: Always pin versions in requirements.txt**
+Use a separate [virtual environment](setup-and-debugging/python_packaging_environment_debugging.md#4-virtual-environments) for each project, and write down the versions of the packages you install.
+
+## What about "vibe coding"?
+
+Andrej Karpathy used this name in 2025 for letting the AI write everything, and hardly looking at the code. It can be fun for a throwaway experiment. It's a poor way to learn, and risky for anything that people depend on, because nobody knows how to fix it.
+
+## Are you learning, or only copying?
+
+You're learning if you can answer yes:
+
+- [ ] I can explain every line to a friend.
+- [ ] I can change it to do something slightly different, without asking.
+- [ ] I can write a small version again without AI.
+- [ ] I know what happens with empty or wrong input.
+
+Try one short exercise each week with no AI at all. It shows you what you really know.
+
+**Next:** [AI coding for new code and maintenance](../handbook/ai_coding.md) · [Handbook: start here](../handbook/START_HERE.md)
 
 ---
 
-## 3. The Truth About "Vibe Coding"
-
-Coined by Andrej Karpathy, "Vibe Coding" refers to the lowered barrier to entry where AI assists in building software
-without needing a 4-year CS degree. However, it does not mean coding without thinking.
-
-### The Three Levels of Vibe Coding
-
-| Level                     | What It Looks Like            | Risk   | Recommendation         |
-|---------------------------|-------------------------------|--------|------------------------|
-| **Level 1: AI Typer**     | You code, AI autocompletes    | Low    | ✅ Safest approach      |
-| **Level 2: AI Co-Pilot**  | You explain, AI writes blocks | Medium | ⚠️ Review before using |
-| **Level 3: AI Architect** | You design, AI implements     | High   | ❌ Advanced only        |
-
-**Tutor's Warning:**
-
-If you build without understanding data structures and modularity, your code will inevitably break, and your AI
-assistant will lack the context to fix it.
-
-**The Vibe Coding Trap:**
-
-```python
-# ❌ TRAP: Copy-paste without understanding
-You
-ask
-AI: "Make me a web app"
-AI
-generates: 200
-lines
-of
-FastAPI
-code
-You
-deploy
-it
-immediately
-User
-reports
-a
-bug
-You
-have
-NO
-IDEA
-what
-the
-code
-does
-You
-'re stuck
-
-# ✅ RIGHT WAY: Understand then use AI
-You
-understand
-fundamentals(data
-structures, modularity, flow)
-You
-ask
-AI: "Show me JWT authentication in FastAPI"
-You
-read
-the
-response
-You
-understand
-each
-line
-You
-ask: "Why does this line do X?"
-You
-integrate
-with confidence
-```
-
-**Key Principle:** Vibe coding works ONLY when you understand the underlying principles and let AI handle the rote
-syntax.
-
----
-
-## 4. The 8-Step Modern Software Development Lifecycle (SDLC)
-
-When building with AI tools alongside AI assistants, follow this comprehensive lifecycle:
-
-### Step 1: Define the Problem in Writing
-
-Document what you are building, for whom, and the success criteria BEFORE writing any code.
-
-**Example Template:**
-
-```
-PROJECT: User Authentication System
-
-WHAT: Secure login and registration for web app
-
-FOR WHOM: E-commerce customers (5,000+ initial users)
-
-SUCCESS CRITERIA:
-- Users can register with email + password
-- JWT tokens valid for 7 days
-- Passwords hashed with bcrypt
-- Rate limit: 5 login attempts per 5 minutes
-- Password reset via email
-- Support 100+ concurrent logins
-
-OUT OF SCOPE:
-- Social login (OAuth, Google Sign-In)
-- Two-factor authentication
-- LDAP integration
-```
-
-**Why This Matters for AI:**
-
-- Clear requirements = AI gives better help
-- You can measure when you're done
-- No mid-project surprises
-- Easier to estimate timeline
-
-### Step 2: Design the Architecture
-
-Sketch out the front-end, back-end, database, and API integrations. Use AI to brainstorm and validate architectural
-choices.
-
-**Simple ASCII Diagram:**
-
-```
-┌─────────────────────────┐
-│   Web Browser (React)   │ ← User Interface
-│  [Login Form]           │
-└────────────┬────────────┘
-             │ HTTPS REST API
-┌────────────────────────────────┐
-│    Backend (FastAPI)            │ ← Business Logic
-│  POST /register                │
-│  POST /login                   │
-│  POST /reset-password          │
-└────────────┬───────────────────┘
-             │ SQL Queries
-┌────────────────────────────────┐
-│   PostgreSQL Database           │ ← Data Storage
-│  [users table]                 │
-│  [reset_tokens table]          │
-└────────────────────────────────┘
-```
-
-**AI's Role Here:**
-
-- "Should I use JWT or session cookies?"
-- "What database for user data?"
-- "How to handle password reset securely?"
-
-### Step 3: Set Your Environment
-
-Establish a clean project directory, set up virtual environments, initialize Git, and create a README.
-
-**Commands (Copy-Paste Ready):**
-
-```bash
-# Create project
-mkdir auth-system
-cd auth-system
-
-# Initialize Git
-git init
-git config user.name "Your Name"
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # macOS/Linux
-# OR
-venv\Scripts\activate  # Windows
-
-# Create requirements.txt
-cat > requirements.txt << EOF
-fastapi==0.104.1
-sqlalchemy==2.0.23
-psycopg2-binary==2.9.9
-python-dotenv==1.0.0
-bcrypt==4.1.1
-EOF
-
-pip install -r requirements.txt
-
-# Create project structure
-mkdir app tests
-touch app/__init__.py app/main.py app/models.py
-touch .gitignore README.md
-```
-
-### Step 4: Build the Smallest Version First
-
-Adopt the "Cupcake to Wedding Cake" methodology. Build a complete, tiny vertical slice that works end-to-end before
-expanding.
-
-**Week 1 (Cupcake - Just Registration):**
-
-```python
-from fastapi import FastAPI
-from pydantic import BaseModel
-import bcrypt
-
-app = FastAPI()
-
-
-class UserRegister(BaseModel):
-    email: str
-    password: str
-
-
-@app.post("/register")
-def register(user: UserRegister):
-    # Hash password
-    hashed = bcrypt.hashpw(user.password.encode(), bcrypt.gensalt())
-    # Save to database
-    # Return confirmation
-    return {"email": user.email, "message": "User created"}
-```
-
-**Test It Works:**
-
-```bash
-python -m uvicorn app.main:app --reload
-# Visit: http://localhost:8000/docs
-# Try register endpoint
-```
-
-**Why Start Small:**
-
-- See working code immediately (motivation!)
-- Find architecture problems early
-- Easy to debug small pieces
-- Easier for AI to help with focused tasks
-
-**Then Add Layers:**
-
-- Week 2: Login endpoint
-- Week 3: Password reset
-- Week 4: Email verification
-- Week 5: Rate limiting
-
-### Step 5: Iterate with AI as a Pair Programmer
-
-Read every line of code generated by AI. Ask it to explain confusing parts to accelerate your learning.
-
-**The Golden Rule:** Never copy-paste without understanding.
-
-**Effective Prompts:**
-
-```
-✅ GOOD:
-"Show me how to hash passwords with bcrypt"
-"Explain what this code does: [paste code]"
-"How do I add rate limiting to FastAPI?"
-
-❌ BAD:
-"Make me a full authentication system"
-"Fix my code" (without pasting code)
-"I want a web app"
-```
-
-### Step 6: Test It
-
-Try to break your application and test edge cases. Finding bugs in production is costly.
-
-**Essential Tests:**
-
-```python
-# Test: User can register
-# Test: Duplicate email rejected
-# Test: Weak password rejected
-# Test: Login with correct password works
-# Test: Login with wrong password fails
-# Test: Password reset email sent
-# Test: Rate limiting blocks excess attempts
-```
-
-### Step 7: Ship It
-
-Deploy the application. The act of shipping teaches valuable lessons beyond just building.
-
-**Why Ship Early:**
-
-- Real users find bugs you never thought of
-- Performance issues appear under load
-- You learn operations and DevOps
-- Confidence boost: "I built something real!"
-
-### Step 8: Get on the Flywheel
-
-Observe how users interact with the app, identify breaking points, make small improvements, and ship again. Momentum
-builds rapidly after the first few cycles.
-
-**The Cycle:**
-
-```
-Ship v1 → Observe user behavior
-    ↓
-Identify pain point (e.g., "5% lose password")
-    ↓
-Improve password reset flow
-    ↓
-Ship v1.1 → See 3% improvement
-    ↓
-Repeat...
-```
-
----
-
-## 5. Working Effectively with AI
-
-### How to Ask Good Questions
-
-**Principle: Specificity → Better Answers**
-
-| Question Quality | Example                                                                                                          | Result                      |
-|------------------|------------------------------------------------------------------------------------------------------------------|-----------------------------|
-| ❌ Vague          | "How do I use AI?"                                                                                               | Generic answer, not helpful |
-| ⚠️ Better        | "How do I use FastAPI with PostgreSQL?"                                                                          | More focused, still broad   |
-| ✅ Best           | "I have a FastAPI endpoint that's returning 500 error. The error is: [full error]. My code is: [paste]. Fix it." | Specific, actionable answer |
-
-### Common AI Mistakes & Fixes
-
-| Problem                           | Why It Happens                           | Fix                                          |
-|-----------------------------------|------------------------------------------|----------------------------------------------|
-| Generated code is overcomplicated | AI over-engineers for edge cases         | Ask: "Can you simplify this?"                |
-| Missing error handling            | You didn't ask for it                    | Specify: "Add validation for X"              |
-| Outdated syntax                   | Training data older than current version | Test code, ask for updated version           |
-| No comments explaining logic      | AI assumed you'd understand              | Ask: "Add comments explaining why"           |
-| Security vulnerability            | AI wasn't told to prioritize security    | Ask: "Is this secure against SQL injection?" |
-
-### When to Use AI vs When to Think Yourself
-
-| Situation                           | AI Good For          | You Should Think                      |
-|-------------------------------------|----------------------|---------------------------------------|
-| "Write a validation function"       | ✅ Fast boilerplate   | ❌ Don't copy blindly                  |
-| "Debug this error"                  | ✅ Suggests fixes     | ❌ Verify each suggestion              |
-| "How should I design the database?" | ✅ Suggest approaches | ✅ MUST decide - understand trade-offs |
-| "What's the best algorithm?"        | ✅ Explains options   | ✅ MUST understand to choose           |
-
----
-
-## 6. Key Principles for Success
-
-### Principle 1: Understand Before Using
-
-The AI doesn't understand your problem as well as you do. You're in charge.
-
-### Principle 2: Start Small
-
-The "Cupcake to Wedding Cake" approach prevents overwhelm and builds momentum.
-
-### Principle 3: Test Everything
-
-Bugs found by you = free lesson. Bugs found by users = expensive crisis.
-
-### Principle 4: Document as You Go
-
-Comments, READMEs, and docstrings are gifts to future you.
-
-### Principle 5: Ship Regularly
-
-The worst code in production teaches more than the perfect code in your head.
-
-### Principle 6: Iterate Fast
-
-Small improvements → Ship → Learn → Repeat. This feedback loop is gold.
-
----
-
-## 7. Final Takeaway
-
-Learning to code in 2026 is about understanding the **shape and structure of software**.
-
-By mastering these architectural concepts, you can leverage AI tools to build powerful applications at unprecedented
-speeds.
-
-**The Paradigm Shift:**
-
-- OLD: "Which language should I learn?"
-- NEW: "Do I understand how software works?"
-
-**The Secret:**
-In 2026, syntax is not the bottleneck. **Understanding architecture is.**
-
-Master the fundamentals (data structures, modularity, SDLC), and you can confidently use AI to build anything.
-
----
-
-## Quick Reference: The Modern Developer
-
-| Old Way (2015)            | New Way (2026)                  |
-|---------------------------|---------------------------------|
-| Memorize syntax           | Understand architecture         |
-| Learn one language deeply | Learn patterns across languages |
-| Code alone                | Code with AI as partner         |
-| Build once, ship          | Build, ship, iterate, learn     |
-| "Google it" for answers   | "Ask AI with context"           |
-
----
-
-## The Developer's Mindset in 2026
-
-✅ **You ARE in control** - AI is a tool, not a replacement
-✅ **You MUST understand** - Every line of code you deploy
-✅ **You SHOULD iterate** - Small improvements compound
-✅ **You WILL learn faster** - AI removes friction, not thinking
-✅ **You CAN build anything** - When you understand the fundamentals
-
----
-
-**Based on Aishwarya Srinivasan's insights on modern software development**
-**Enhanced with practical tutoring guidance**
-**Last Updated: 2026**
-
-## Reference
-- https://www.youtube.com/watch?v=SnRLTuD_imI
+Inspired by [How I would learn to code in 2026](https://www.youtube.com/watch?v=SnRLTuD_imI), a video by Aishwarya Srinivasan.
