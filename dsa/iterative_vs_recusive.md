@@ -74,4 +74,5 @@ def binary_search_recursive(arr, target, left=0, right=None):
 
 - **Default choice: Iterative** - better performance, no stack overflow risk
 - **Use recursive when**: teaching, prototyping, or when code readability is more important than performance
-- **Never use recursive for**: very large datasets or performance-critical systems
+- **Avoid recursion when it goes deep**: for example, one call per item in a long list. Python stops at about 1,000 nested
+  calls. Recursive binary search is safe, because each call halves the range

@@ -801,7 +801,7 @@ if __name__ == "__main__":
     print("  Expected: True")
 
     print(f"\ncontainer_with_most_water([1, 8, 6, 2, 5, 4, 8, 3, 7]) → {container_with_most_water([1, 8, 6, 2, 5, 4, 8, 3, 7])}")
-    print("  Expected: 49  (width=8, height=min(8,7)=7, area=56 or 8*7=49)")
+    print("  Expected: 49  (positions 1 and 8: width=8-1=7, height=min(8,7)=7, area=7*7=49)")
 
     # SLIDING WINDOW
     print("\n### SLIDING WINDOW ###")
@@ -873,7 +873,7 @@ if __name__ == "__main__":
     # HEAP
     print("\n### HEAP ###")
     print(f"kth_largest_element([4, 3, 5, 7, 2, 1, 9, 6], 3) → {kth_largest_element([4, 3, 5, 7, 2, 1, 9, 6], 3)}")
-    print("  Expected: 6  (3rd largest: 7, 9, 8→6)")
+    print("  Expected: 6  (largest first: 9, 7, 6, so the 3rd is 6)")
 
     print(f"\ntop_k_frequent([1, 1, 1, 2, 2, 3], 2) → {top_k_frequent([1, 1, 1, 2, 2, 3], 2)}")
     print("  Expected: [1, 2]")
