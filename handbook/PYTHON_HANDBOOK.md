@@ -64,7 +64,7 @@
   - Interview questions and real-world applications
 
 ### Supplementary Topics
-- [Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html) - For beginners. Part 1: setup, values, strings, loops, collections and functions. Part 2: errors, files, libraries, dates, logging, command line, tests and pytest (web page)
+- [Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html) - For beginners. Part 1: setup, values, strings, loops, collections and functions. Part 2: errors, files, libraries, dates, logging and command line. Part 3: more about functions, and classes. Part 4: tests and pytest. Part 5: faster code, threads and asyncio. Plus help and debugging (web page)
 - [10 Python Features You Should Be Using](10_python_features_you_should_be_using.md) - Write better, more Pythonic code
 - [Python Design Patterns](python_design_patterns.md) - 25 patterns, including thread pools and producer-consumer
 - [Strings, Regex and Dates](python_strings_regex_dates.md) - Clean, check, search and convert text and dates

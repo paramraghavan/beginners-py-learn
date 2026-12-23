@@ -5,8 +5,8 @@ How to know that your code works, and that it still works after the next change.
 
 | You are | Read |
 |---|---|
-| New to testing | Sections 1 to 3. For slow, step-by-step lessons, see [Python 101, topic 11](https://paramraghavan.github.io/sparksql-awsglue/python-101.html#py-tests) |
-| Looking for a pytest feature | [Which tool?](#5-which-pytest-tool) and [Python 101, topic 12](https://paramraghavan.github.io/sparksql-awsglue/python-101.html#py-pytest-deep) (fixtures, AWS, Spark) |
+| New to testing | Sections 1 to 3. For slow, step-by-step lessons, see [Python 101, topic 13](https://paramraghavan.github.io/sparksql-awsglue/python-101.html#py-tests) |
+| Looking for a pytest feature | [Which tool?](#5-which-pytest-tool) and [Python 101, topic 14](https://paramraghavan.github.io/sparksql-awsglue/python-101.html#py-pytest-deep) (fixtures, AWS, Spark) |
 | Starting a project | Copy the [starter project](projects/starter-project/README.md), then [section 7](#7-check-every-change-automatically) |
 
 ## Contents

@@ -179,3 +179,57 @@ python main_script.py
 $env:PYTHONPATH += ";C:\path\to\your\module"
 python main_script.py
 ```
+
+### Example: share one module between projects
+
+Several projects need the same file. Don't copy it. Keep it in one folder, and tell Python to look there too.
+
+`shared/money.py`:
+
+```python
+def euro(amount):
+    return f"{amount:.2f} EUR"
+```
+
+`orders/report.py`:
+
+```python
+from money import euro
+
+print(euro(12))
+```
+
+Run it from the folder that contains `shared` and `orders` (Linux/macOS):
+
+```bash
+PYTHONPATH="$PWD/shared" python orders/report.py
+```
+
+```text
+12.00 EUR
+```
+
+Written like this, the setting is used for this one command only. `$PWD` is the folder you are in.
+
+**Two folders:** put `:` between them on Linux/macOS, and `;` on Windows.
+
+```bash
+export PYTHONPATH="/code/shared:/code/tools"
+```
+
+### Watch out
+
+* **Give the folder that contains the module,** not the file itself. For a package, give the folder above it.
+* **It is gone when you close the terminal.** To keep it on Linux/macOS, put the `export` line in `~/.zshrc` or
+  `~/.bashrc`. Then it affects every Python program you start from a terminal.
+* **Your editor may not see it.** Set it in the editor's run settings too.
+* **These folders come before Python's own modules.** A file called `json.py` in there hides the real `json`.
+* **An empty part means the current folder.** If `PYTHONPATH` was not set before, `"${PYTHONPATH}:/path"` starts with
+  `:`, so Python also looks in the folder you are in. To avoid that, write only `"/path"`.
+* **It shares only your files,** not the libraries they need. Each project must still install those.
+
+**Do many people or servers use the module?** Give it a `pyproject.toml` (see above), and install it in each project:
+
+```bash
+python -m pip install /code/shared
+```

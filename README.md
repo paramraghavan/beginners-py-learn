@@ -6,7 +6,7 @@ Python lessons, exercises, and practical examples—from basic syntax to web dev
 
 | Your goal | Start with                                                                                                                 |
 | --- |----------------------------------------------------------------------------------------------------------------------------|
-| New to Python | [Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html): your first programs (Part 1), then files, libraries and tests (Part 2). A web page with search, exercises and interview questions. |
+| New to Python | [Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html): from your first programs to files, classes, tests and faster code, step by step. A web page with search, exercises and interview questions. |
 | Learn Python step by step | [Python Study Guide](handbook/python-study-guide.md)                                                                       |
 | Browse the curriculum | [Handbook Index](handbook/PYTHON_HANDBOOK.md)                                                                              |
 | Practice with code | [Numbered lessons](src/) and [exercises](src/exercises/)                                                                   |

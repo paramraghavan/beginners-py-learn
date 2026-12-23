@@ -20,7 +20,7 @@ This is your comprehensive guide to learning Python—from complete beginner to 
 - **[Interview Prep ⭐](interview-prep-supplement.md)** - 50 problems, system design, behavioral
 - **[Quick Reference ⭐](quick-reference-cards.md)** - One-page cheatsheets
 - **[Object-Oriented Programming ⭐](python_oop.md)** - Classes, inheritance, dunder methods, dataclasses, SOLID
-- **[Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html)** - Parts 1 and 2 for beginners, with quick lookup and interview questions (web page)
+- **[Python 101](https://paramraghavan.github.io/sparksql-awsglue/python-101.html)** - Step by step for beginners, with quick lookup and interview questions (web page)
 - **[AI Coding](ai_coding.md)** - New code and maintenance with an AI assistant: method, golden rules, cost, testing, prompts
 - **[Starter Project](projects/starter-project/README.md)** - Working code to copy and customize, with logging, error handling and tests
 - **[Strings, Regex and Dates](python_strings_regex_dates.md)** - Clean, check, search and convert text and dates
